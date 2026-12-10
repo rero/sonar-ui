@@ -1,5 +1,15 @@
 # Changelog
 
+## [22.0.0](https://github.com/rero/sonar-ui/compare/v21.1.1...v22.0.0) (2026-12-10)
+
+### ⚠ BREAKING CHANGES
+
+* **angular:** update to angular 22.3
+
+### Build System
+
+* **angular:** update to angular 22.3 ([880acce](https://github.com/rero/sonar-ui/commit/880accebc352fc84454fc7a16c6ae0cd96f446b5))
+
 ## [21.1.1](https://github.com/rero/sonar-ui/compare/v21.1.0...v21.1.1) (2026-10-26)
 
 ### Bug Fixes
