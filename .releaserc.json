@@ -7,6 +7,7 @@
       {
         "preset": "conventionalcommits",
         "releaseRules": [
+          { "type": "build", "scope": "angular", "breaking": true, "release": "major" },
           { "breaking": true, "release": "minor" },
           { "type": "feat", "release": "minor" },
           { "type": "fix", "release": "patch" },
