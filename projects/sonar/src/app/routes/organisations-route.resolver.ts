@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject } from '@angular/core';
 import { ResolveFn } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { File as NgCoreFile, RecordData, RecordType } from '@rero/ng-core';
+import { _, File as NgCoreFile, RecordData, RecordType } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { DetailComponent as OrganisationDetailComponent } from '../record/organisation/detail/detail.component';

@@ -3,7 +3,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button, ButtonDirective } from '@openng/optimus-ui/button';
 import { Tag } from '@openng/optimus-ui/tag';
@@ -13,7 +13,7 @@ import { DocumentFile } from '../document.interface';
 @Component({
   selector: 'sonar-document-file',
   templateUrl: './file.component.html',
-  imports: [RouterLink, NgTemplateOutlet, Bind, Tag, ButtonDirective, Button, TranslatePipe],
+  imports: [RouterLink, NgTemplateOutlet, Bind, Tag, ButtonDirective, Button, TranslocoPipe],
 })
 export class FileComponent {
   file = input.required<DocumentFile>();

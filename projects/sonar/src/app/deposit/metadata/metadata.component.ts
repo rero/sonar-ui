@@ -4,7 +4,7 @@ import { JsonPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Ripple } from '@openng/optimus-ui/ripple';
@@ -35,14 +35,14 @@ import { ReviewComponent } from '../review/review.component';
     EditorComponent,
     FilesComponent,
     JsonPipe,
-    TranslatePipe,
+    TranslocoPipe,
     HighlightJsonPipe,
   ],
 })
 export class MetadataComponent {
   private messageService = inject(MessageService);
   private router = inject(Router);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
 
   store = inject(DepositStore) as DepositStoreType;
   currentStep = signal<string>('metadata');
@@ -64,7 +64,7 @@ export class MetadataComponent {
         error: () => {
           this.messageService.add({
             severity: 'error',
-            detail: this.translateService.instant('Deposit not found'),
+            detail: this.transloco.translate('Deposit not found'),
             life: CONFIG.MESSAGE_LIFE,
           });
           this.router.navigate(['records', 'deposits']);

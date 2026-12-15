@@ -5,8 +5,7 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
-import { TranslateLoader as BaseTranslateLoader, provideTranslateService } from '@ngx-translate/core';
-import { CoreTranslateLoader } from '@rero/ng-core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { FileComponent } from './file.component';
 
@@ -18,12 +17,7 @@ describe('FileComponent', () => {
     await TestBed.configureTestingModule({
       imports: [RouterModule.forRoot([]), FileComponent],
       providers: [
-        provideTranslateService({
-          loader: {
-            provide: BaseTranslateLoader,
-            useClass: CoreTranslateLoader,
-          },
-        }),
+        provideCoreTranslateTesting(),
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),
       ],

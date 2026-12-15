@@ -3,13 +3,13 @@ SPDX-FileCopyrightText: Fondation RERO+
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @if (user() && deposit() && deposit().status === 'to_validate' && user()!.is_moderator) {
-  <p-panel [header]="'Deposit review' | translate">
+  <p-panel [header]="'Deposit review' | transloco">
     <div class="ui:flex ui:justify-center">
       <textarea
         class="ui:min-w-lg ui:my-4"
         pTextarea
         [autoResize]="true"
-        [placeholder]="'Leave a comment for the user...' | translate"
+        [placeholder]="'Leave a comment for the user...' | transloco"
         [ngModel]="comment()"
         (ngModelChange)="comment.set($event)"></textarea>
     </div>
@@ -19,22 +19,22 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           severity="success"
           icon="fa-solid fa-check"
           (onClick)="review('approve', true)"
-          [label]="'Validate' | translate" />
+          [label]="'Validate' | transloco" />
         <p-button
           severity="primary"
           icon="fa-solid fa-check-double"
           (onClick)="review('approve')"
-          [label]="'Validate and see other deposits' | translate" />
+          [label]="'Validate and see other deposits' | transloco" />
         <p-button
           severity="warn"
           icon="fa-solid fa-pen-to-square"
           (onClick)="review('ask_for_changes')"
-          [label]="'Ask for changes' | translate" />
+          [label]="'Ask for changes' | transloco" />
         <p-button
           severity="danger"
           icon="fa-solid fa-xmark"
           (onClick)="review('reject')"
-          [label]="'Reject' | translate" />
+          [label]="'Reject' | transloco" />
       </div>
     </ng-template>
   </p-panel>

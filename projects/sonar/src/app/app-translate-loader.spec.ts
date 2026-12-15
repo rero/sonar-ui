@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { signal } from '@angular/core';
+import { provideAppInitializer, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { CoreConfigService, CoreTranslateLoader } from '@rero/ng-core';
 import { firstValueFrom, of } from 'rxjs';
@@ -96,6 +96,32 @@ describe('AppTranslateLoader', () => {
       const translations = await firstValueFrom(loader.getTranslation('en'));
 
       expect(translations['Custom field 1']).toBe('Scope');
+    });
+  });
+
+  describe('getTranslation before the end of the initializers', () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    it('should wait for the organisation loaded by the initializers', async () => {
+      let resolveInitializer: () => void = () => undefined;
+      appStoreMock.organisation.set(null);
+      TestBed.configureTestingModule({
+        providers: [
+          AppTranslateLoader,
+          { provide: CoreConfigService, useClass: AppConfigService },
+          { provide: AppStore, useValue: appStoreMock },
+          provideAppInitializer(() => new Promise<void>((resolve) => (resolveInitializer = resolve))),
+        ],
+      });
+      const loader = TestBed.inject(AppTranslateLoader);
+      vi.spyOn(CoreTranslateLoader.prototype, 'getTranslation').mockReturnValue(of({}));
+      const translation = firstValueFrom(loader.getTranslation('fr'));
+
+      // The initializer loads the organisation of the user.
+      appStoreMock.organisation.set(organisation);
+      resolveInitializer();
+
+      expect((await translation)['Custom field 1']).toBe('Étendue');
     });
   });
 

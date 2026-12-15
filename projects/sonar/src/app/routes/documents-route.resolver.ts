@@ -3,8 +3,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, ResolveFn } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { ApiService, Bucket, IFilter, File as NgCoreFile, RecordData, RecordType } from '@rero/ng-core';
+import { _, ApiService, Bucket, IFilter, File as NgCoreFile, RecordData, RecordType } from '@rero/ng-core';
 import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 

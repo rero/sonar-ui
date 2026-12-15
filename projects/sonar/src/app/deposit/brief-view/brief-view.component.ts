@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { Dialog } from '@openng/optimus-ui/dialog';
@@ -24,7 +24,7 @@ import { TagSeverity } from '../../type/tagSeverityType';
     TableModule,
     Tag,
     RouterLink,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     Nl2brPipe,
     TruncateTextPipe,

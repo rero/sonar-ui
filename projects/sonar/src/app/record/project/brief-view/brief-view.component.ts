@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { DateTranslatePipe, DetailUrl, RecordData } from '@rero/ng-core';
@@ -12,7 +12,7 @@ import { TagSeverity } from '../../../type/tagSeverityType';
 
 @Component({
   templateUrl: './brief-view.component.html',
-  imports: [RouterLink, Bind, Tag, TranslatePipe, DateTranslatePipe],
+  imports: [RouterLink, Bind, Tag, TranslocoPipe, DateTranslatePipe],
 })
 export class BriefViewComponent {
   record = input.required<RecordData>();

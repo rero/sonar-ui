@@ -3,7 +3,7 @@
 import { AsyncPipe, NgClass } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { PrimeTemplate } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
@@ -27,7 +27,7 @@ import { ValidationComponent } from '../../../validation/validation.component';
     NgClass,
     RouterLink,
     AsyncPipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     JoinPipe,
     LanguageValuePipe,

@@ -4,7 +4,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, computed, effect, inject, input, output, signal, viewChild } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ConfirmationService, MessageService, PrimeTemplate } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { FileUpload } from '@openng/optimus-ui/fileupload';
@@ -48,12 +48,12 @@ type RecordWithFiles = {
 @Component({
   selector: 'sonar-upload-files',
   templateUrl: './upload-files.component.html',
-  imports: [NgxSpinnerComponent, Bind, FileUpload, Message, OrderList, PrimeTemplate, FileItemComponent, TranslatePipe],
+  imports: [NgxSpinnerComponent, Bind, FileUpload, Message, OrderList, PrimeTemplate, FileItemComponent, TranslocoPipe],
 })
 export class UploadFilesComponent {
   private httpClient: HttpClient = inject(HttpClient);
   private recordService: RecordService = inject(RecordService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private messageService: MessageService = inject(MessageService);
   private confirmationService: ConfirmationService = inject(ConfirmationService);
   private spinner: NgxSpinnerService = inject(NgxSpinnerService);
@@ -154,7 +154,7 @@ export class UploadFilesComponent {
           file.label = file.metadata?.label;
           this.messageService.add({
             severity: 'success',
-            detail: this.translateService.instant('Metadata have been saved successfully.'),
+            detail: this.transloco.translate('Metadata have been saved successfully.'),
             life: CONFIG.MESSAGE_LIFE,
           });
           this.filesChanged.emit(this.files() ?? []);
@@ -178,13 +178,13 @@ export class UploadFilesComponent {
       obs
         .pipe(
           catchError((e: { error?: { message?: string } }) => {
-            let msg = this.translateService.instant('Server error');
+            let msg = this.transloco.translate('Server error');
             if (e?.error?.message) {
               msg = `${msg}: ${e.error.message}`;
             }
             this.messageService.add({
               severity: 'error',
-              detail: this.translateService.instant(msg),
+              detail: this.transloco.translate(msg),
               sticky: true,
               closable: true,
             });
@@ -199,7 +199,7 @@ export class UploadFilesComponent {
             this.fileUpload()!.clear();
             this.messageService.add({
               severity: 'success',
-              detail: this.translateService.instant('File uploaded successfully.'),
+              detail: this.transloco.translate('File uploaded successfully.'),
               life: CONFIG.MESSAGE_LIFE,
             });
             this.nUploadedFiles.set(0);
@@ -222,13 +222,13 @@ export class UploadFilesComponent {
       .put(`/api/${this.recordType()}/${this.pid()}/files/${file.key}`, fileUpload)
       .pipe(
         catchError((e: { error?: { message?: string } }) => {
-          let msg = this.translateService.instant('Server error');
+          let msg = this.transloco.translate('Server error');
           if (e?.error?.message) {
             msg = `${msg}: ${e.error.message}`;
           }
           this.messageService.add({
             severity: 'error',
-            detail: this.translateService.instant(msg),
+            detail: this.transloco.translate(msg),
             sticky: true,
             closable: true,
           });
@@ -243,7 +243,7 @@ export class UploadFilesComponent {
           this.resetFilter();
           this.messageService.add({
             severity: 'success',
-            detail: this.translateService.instant('File uploaded successfully.'),
+            detail: this.transloco.translate('File uploaded successfully.'),
             life: CONFIG.MESSAGE_LIFE,
           });
         }),
@@ -311,7 +311,7 @@ export class UploadFilesComponent {
     if (existingFileNames.length > 0) {
       (this.fileUpload()!.msgs ??= []).push({
         severity: 'error',
-        text: this.translateService.instant('These filenames already exists') + `: ${existingFileNames.join(', ')}`,
+        text: this.transloco.translate('These filenames already exists') + `: ${existingFileNames.join(', ')}`,
       });
       this.fileUpload()!.files = this.fileUpload()!.files.filter((v) => !existingFileNames.some((n) => n == v.name));
     }
@@ -328,8 +328,8 @@ export class UploadFilesComponent {
    */
   deleteFile(file: RecordFile) {
     this.confirmationService.confirm({
-      header: this.translateService.instant('Confirmation'),
-      message: this.translateService.instant('Do you really want to remove this file and all versions?'),
+      header: this.transloco.translate('Confirmation'),
+      message: this.transloco.translate('Do you really want to remove this file and all versions?'),
       closable: false,
       rejectButtonStyleClass: 'p-button-text',
       accept: () => {
@@ -345,7 +345,7 @@ export class UploadFilesComponent {
               this.resetFilter();
               this.messageService.add({
                 severity: 'success',
-                detail: this.translateService.instant('File removed successfully.'),
+                detail: this.transloco.translate('File removed successfully.'),
                 life: CONFIG.MESSAGE_LIFE,
               });
               this.filesChanged.emit(this.files() ?? []);

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { ApiService, RecordService, removeEmptyValues } from '@rero/ng-core';
 import { processJsonSchema, resolve$ref } from '@rero/ng-core/editor';
@@ -20,7 +20,7 @@ export class DepositService {
   private httpClient: HttpClient = inject(HttpClient);
   private store = inject(AppStore);
   private messageService: MessageService = inject(MessageService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private recordService: RecordService = inject(RecordService);
 
   get depositEndPoint(): string {
@@ -68,7 +68,7 @@ export class DepositService {
         catchError((error) => {
           this.messageService.add({
             severity: 'error',
-            detail: this.translateService.instant(error.error.message),
+            detail: this.transloco.translate(error.error.message),
             sticky: true,
             closable: true,
           });
@@ -137,7 +137,7 @@ export class DepositService {
   private _handleError(error: HttpErrorResponse) {
     this.messageService.add({
       severity: 'error',
-      detail: this.translateService.instant(error.message),
+      detail: this.transloco.translate(error.message),
       sticky: true,
       closable: true,
     });

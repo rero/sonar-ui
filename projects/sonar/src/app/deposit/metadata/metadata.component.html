@@ -12,14 +12,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <p-tabs value="editor">
     <p-tablist>
       <p-tab value="editor">
-        {{ 'Editor' | translate }}
+        {{ 'Editor' | transloco }}
       </p-tab>
       <p-tab value="json">
-        {{ 'JSON' | translate }}
+        {{ 'JSON' | transloco }}
       </p-tab>
       @if (store.mainFile()) {
         <p-tab value="files">
-          {{ 'Files' | translate }}
+          {{ 'Files' | transloco }}
         </p-tab>
       }
     </p-tablist>

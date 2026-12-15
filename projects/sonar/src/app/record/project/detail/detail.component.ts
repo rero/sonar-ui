@@ -3,7 +3,7 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { PrimeTemplate } from '@openng/optimus-ui/api';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
 import { DateTranslatePipe, Nl2brPipe, RecordData } from '@rero/ng-core';
@@ -23,7 +23,7 @@ import { IdentifierComponent } from '../../identifier/identifier.component';
     Tooltip,
     RouterLink,
     AsyncPipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     Nl2brPipe,
     JoinPipe,

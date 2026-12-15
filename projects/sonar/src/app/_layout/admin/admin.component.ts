@@ -4,11 +4,12 @@ import { HttpClient } from '@angular/common/http';
 import { Component, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MenuItem } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Menubar } from '@openng/optimus-ui/menubar';
 import { Message } from '@openng/optimus-ui/message';
+import { CoreLocaleService } from '@rero/ng-core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { filter } from 'rxjs/operators';
 
@@ -18,13 +19,14 @@ import { AppStore, AppStoreType } from '../../store/app.store';
 @Component({
   selector: 'sonar-layout-admin',
   templateUrl: './admin.component.html',
-  imports: [RouterLink, Bind, Menubar, RouterOutlet, Message, TranslatePipe],
+  imports: [RouterLink, Bind, Menubar, RouterOutlet, Message, TranslocoPipe],
 })
 export class AdminComponent {
   private readonly spinner = inject(NgxSpinnerService);
   private readonly store = inject(AppStore) as AppStoreType;
   private readonly httpClient = inject(HttpClient);
-  private readonly translateService = inject(TranslateService);
+  private readonly transloco = inject(TranslocoService);
+  private readonly localeService = inject(CoreLocaleService);
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
 
@@ -53,8 +55,6 @@ export class AdminComponent {
         },
       });
 
-    this.translateService.onLangChange.pipe(takeUntilDestroyed()).subscribe(() => this.setMenus());
-
     this.router.events
       .pipe(
         filter((e) => e instanceof NavigationEnd),
@@ -68,14 +68,16 @@ export class AdminComponent {
         this.hideHeader.set(route.snapshot.data['hideHeader'] === true);
       });
 
+    // Runs again on a language change, once its translations are loaded.
     effect(() => {
+      const lang = this.localeService.lang();
       if (this.user()) {
-        this.setMenus();
+        this.setMenus(lang);
       }
     });
   }
 
-  private setMenus(): void {
+  private setMenus(lang: string): void {
     const user = this.user();
     if (!user) {
       return;
@@ -85,54 +87,54 @@ export class AdminComponent {
 
     this.items.set([
       {
-        label: this.translateService.instant('SONAR Administration'),
+        label: this.transloco.translate('SONAR Administration'),
         icon: 'fa-solid fa-gear',
         visible: user.is_admin,
         items: [
           {
-            label: this.translateService.instant('Collections'),
+            label: this.transloco.translate('Collections'),
             icon: 'fa-solid fa-layer-group',
             routerLink: ['/records/collections'],
             visible: isDedicated,
           },
           {
-            label: this.translateService.instant('Organisations'),
+            label: this.transloco.translate('Organisations'),
             icon: 'fa-solid fa-building-columns',
             routerLink: ['/records/organisations'],
           },
           {
-            label: this.translateService.instant('Subdivisions'),
+            label: this.transloco.translate('Subdivisions'),
             icon: 'fa-solid fa-sitemap',
             routerLink: ['/records/subdivisions'],
             visible: isDedicated,
           },
-          { label: this.translateService.instant('Users'), icon: 'fa-solid fa-users', routerLink: ['/records/users'] },
+          { label: this.transloco.translate('Users'), icon: 'fa-solid fa-users', routerLink: ['/records/users'] },
         ],
       },
       {
-        label: this.translateService.instant('Documents'),
+        label: this.transloco.translate('Documents'),
         icon: 'fa-solid fa-file-lines',
         routerLink: ['/records', 'documents'],
         visible: user.is_moderator,
       },
       {
-        label: this.translateService.instant('Research projects'),
+        label: this.transloco.translate('Research projects'),
         icon: 'fa-solid fa-chart-gantt',
         routerLink: ['/records', 'projects'],
         visible: user.is_submitter,
       },
       {
-        label: this.translateService.instant('Deposits'),
+        label: this.transloco.translate('Deposits'),
         icon: 'fa-solid fa-file-arrow-up',
         visible: user.is_submitter,
         items: [
           {
-            label: this.translateService.instant('Deposit a publication'),
+            label: this.transloco.translate('Deposit a publication'),
             icon: 'fa-solid fa-file-circle-plus',
             routerLink: ['/deposit', 'create'],
           },
           {
-            label: this.translateService.instant('Deposits'),
+            label: this.transloco.translate('Deposits'),
             icon: 'fa-solid fa-list-check',
             routerLink: ['/records', 'deposits'],
           },
@@ -147,26 +149,26 @@ export class AdminComponent {
         icon: 'fa-solid fa-user',
         items: [
           {
-            label: this.translateService.instant('Public interface'),
+            label: this.transloco.translate('Public interface'),
             icon: 'fa-solid fa-users',
             url: this.store.publicInterfaceLink(),
             target: 'public',
           },
           {
-            label: this.translateService.instant('Profile'),
+            label: this.transloco.translate('Profile'),
             icon: 'fa-solid fa-address-card',
             url: '/users/profile',
             target: '_self',
           },
           {
-            label: this.translateService.instant('Super administration'),
+            label: this.transloco.translate('Super administration'),
             icon: 'fa-solid fa-screwdriver-wrench',
             url: '/admin',
             visible: user.is_superuser,
             target: 'admin',
           },
           {
-            label: this.translateService.instant('Logout'),
+            label: this.transloco.translate('Logout'),
             icon: 'fa-solid fa-right-from-bracket',
             url: '/logout',
             target: '_self',
@@ -174,19 +176,19 @@ export class AdminComponent {
         ],
       },
       {
-        label: this.translateService.getCurrentLang().toUpperCase(),
+        label: lang.toUpperCase(),
         icon: 'fa-solid fa-language',
-        items: availableLanguages.map((lang) => ({
-          label: this.translateService.instant(lang.name),
-          styleClass: this.translateService.getCurrentLang() === lang.code ? 'ui:font-bold' : '',
-          command: () => this.changeLanguage(lang.code),
+        items: availableLanguages.map((language) => ({
+          label: this.transloco.translate(language.name),
+          styleClass: lang === language.code ? 'ui:font-bold' : '',
+          command: () => this.changeLanguage(language.code),
         })),
       },
     ]);
   }
 
   private changeLanguage(languageCode: string): void {
-    this.translateService.use(languageCode);
+    this.transloco.setActiveLang(languageCode);
     this.httpClient.get(`/lang/${languageCode}`, { responseType: 'text' }).subscribe();
   }
 }

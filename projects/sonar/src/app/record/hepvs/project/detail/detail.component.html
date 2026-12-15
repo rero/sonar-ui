@@ -24,22 +24,22 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       }
     </span>
 
-    <p>{{ record.metadata.projectSponsor }} ({{ 'Project sponsor' | translate }}, {{ record.metadata.statusHep }})</p>
+    <p>{{ record.metadata.projectSponsor }} ({{ 'Project sponsor' | transloco }}, {{ record.metadata.statusHep }})</p>
     <div class="ui:flex-col ui:flex ui:gap-2">
       <!-- Internal research associates -->
       <sonar-field-description
-        [label]="'Internal research associates' | translate"
+        [label]="'Internal research associates' | transloco"
         [field]="$any(record.metadata.innerSearcher) | join: ', '" />
 
       <!-- Main team -->
-      <sonar-field-description [label]="'Main team' | translate" [field]="record.metadata.mainTeam" />
+      <sonar-field-description [label]="'Main team' | transloco" [field]="record.metadata.mainTeam" />
 
       <!-- Secondary team -->
-      <sonar-field-description [label]="'Secondary team' | translate" [field]="record.metadata.secondaryTeam" />
+      <sonar-field-description [label]="'Secondary team' | transloco" [field]="record.metadata.secondaryTeam" />
 
       <!-- External partners -->
       @if ($any(record.metadata.externalPartners).choice) {
-        <sonar-field-description [label]="'External partners' | translate" [field]="record.metadata.externalPartners">
+        <sonar-field-description [label]="'External partners' | transloco" [field]="record.metadata.externalPartners">
           <ng-template let-externalPartner pTemplate="template">
             @for (partner of $any(record.metadata.externalPartners).list; track $index; let last = $last) {
               {{ partner.searcherName }}
@@ -55,7 +55,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       }
 
       <!-- Project summary -->
-      <sonar-field-description [label]="'Project summary' | translate" [field]="record.metadata.description">
+      <sonar-field-description [label]="'Project summary' | transloco" [field]="record.metadata.description">
         <ng-template let-description pTemplate="template">
           <ng-core-read-more [text]="description" />
         </ng-template>
@@ -63,17 +63,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
       <!-- Date of approval by the Team Leader -->
       <sonar-field-description
-        [label]="'Date of approval by the Team Leader' | translate"
+        [label]="'Date of approval by the Team Leader' | transloco"
         [field]="$any(record.metadata.approvalDate) | dateTranslate: 'longDate'" />
 
       <!-- Realization framework -->
       <sonar-field-description
-        [label]="'Realization framework' | translate"
+        [label]="'Realization framework' | transloco"
         [field]="$any(record.metadata.realizationFramework) | join: ', '" />
 
       <!-- Funding -->
       @if ($any(record.metadata.funding).choice) {
-        <sonar-field-description [label]="'Funding' | translate" [field]="record.metadata.funding">
+        <sonar-field-description [label]="'Funding' | transloco" [field]="record.metadata.funding">
           <ng-template let-funding pTemplate="template">
             @if (funding?.funder?.number) {
               <span class="badge badge-secondary text-light ui:mr-1">
@@ -102,7 +102,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       }
 
       <!-- Actors involved -->
-      <sonar-field-description [label]="'Actors involved' | translate" [field]="record.metadata.actorsInvolved">
+      <sonar-field-description [label]="'Actors involved' | transloco" [field]="record.metadata.actorsInvolved">
         <ng-template let-actor let-last pTemplate="template">
           {{ actor.choice !== 'Other' ? actor.choice : actor.other }} ({{ actor.count }})
           @if (!last) {
@@ -113,7 +113,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
       <!-- Benefits -->
       <sonar-field-description
-        [label]="'What are the benefits and quality improvements in the research in this project?' | translate"
+        [label]="'What are the benefits and quality improvements in the research in this project?' | transloco"
         [field]="record.metadata.benefits">
         <ng-template let-benefit pTemplate="template">
           <ng-core-read-more [text]="benefit" />
@@ -122,7 +122,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
       <!-- Impact on formation -->
       <sonar-field-description
-        [label]="'What are the impacts of training research?' | translate"
+        [label]="'What are the impacts of training research?' | transloco"
         [field]="record.metadata.impactOnFormation">
         <ng-template let-impactOnFormation pTemplate="template">
           <ng-core-read-more [text]="impactOnFormation" />
@@ -131,7 +131,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
       <!-- Impact on professional environment -->
       <sonar-field-description
-        [label]="'What is the impact of the research on the professional environment?' | translate"
+        [label]="'What is the impact of the research on the professional environment?' | transloco"
         [field]="record.metadata.impactOnProfessionalEnvironment">
         <ng-template let-impactOnProfessionalEnvironment pTemplate="template">
           <ng-core-read-more [text]="impactOnProfessionalEnvironment" />
@@ -140,7 +140,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
       <!-- Impact on public action -->
       <sonar-field-description
-        [label]="'What is the impact of research on public action or on internal or external governance?' | translate"
+        [label]="'What is the impact of research on public action or on internal or external governance?' | transloco"
         [field]="record.metadata.impactOnPublicAction">
         <ng-template let-impactOnPublicAction pTemplate="template">
           <ng-core-read-more [text]="impactOnPublicAction" />
@@ -150,13 +150,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <!-- Promote innovation -->
       @if ($any(record.metadata.promoteInnovation)?.choice) {
         <sonar-field-description
-          [label]="'Why this project promote pedagogical or technological innovation?' | translate"
+          [label]="'Why this project promote pedagogical or technological innovation?' | transloco"
           [field]="$any(record.metadata.promoteInnovation).reason" />
       }
 
       <!-- Related to mandate -->
       @if ($any(record.metadata.relatedToMandate)?.choice) {
-        <sonar-field-description [label]="'Mandate' | translate" [field]="record.metadata.relatedToMandate">
+        <sonar-field-description [label]="'Mandate' | transloco" [field]="record.metadata.relatedToMandate">
           <ng-template let-relatedToMandate pTemplate="template">
             {{ relatedToMandate.mandate }}
             @if (relatedToMandate.name) {
@@ -166,7 +166,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </sonar-field-description>
 
         <sonar-field-description
-          [label]="'Brief description of the mandate' | translate"
+          [label]="'Brief description of the mandate' | transloco"
           [field]="$any(record.metadata.relatedToMandate).briefDescription">
           <ng-template let-briefDescription pTemplate="template">
             <ng-core-read-more [text]="briefDescription" />
@@ -177,7 +177,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <!-- Educational document -->
       @if ($any(record.metadata.educationalDocument)?.choice) {
         <sonar-field-description
-          [label]="'Brief description of the report' | translate"
+          [label]="'Brief description of the report' | transloco"
           [field]="$any(record.metadata.educationalDocument).briefDescription">
           <ng-template let-briefDescription pTemplate="template">
             <ng-core-read-more [text]="briefDescription" />
@@ -187,7 +187,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
       <!-- Search results valorised -->
       <sonar-field-description
-        [label]="'How are research results used in training?' | translate"
+        [label]="'How are research results used in training?' | transloco"
         [field]="record.metadata.searchResultsValorised">
         <ng-template let-searchResultsValorised pTemplate="template">
           <ng-core-read-more [text]="searchResultsValorised" />
@@ -197,7 +197,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
     @if (user(); as user) {
       @if (record.metadata.documents && $any(record.metadata.documents).length > 0 && user.is_moderator) {
-        <h4>{{ 'Linked documents' | translate }}</h4>
+        <h4>{{ 'Linked documents' | transloco }}</h4>
         <ul class="ui:list-none">
           @for (document of $any(record.metadata.documents); track $index) {
             <li>

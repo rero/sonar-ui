@@ -9,13 +9,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   <ng-template pTemplate="icons">
     <p-button
-      [title]="'edit' | translate"
+      [title]="'edit' | transloco"
       variant="text"
       icon="fa-solid fa-pencil"
       class="p-panel-header-icon p-link"
       (onClick)="showEditor()" />
     <p-button
-      [title]="'remove' | translate"
+      [title]="'remove' | transloco"
       variant="text"
       icon="fa-solid fa-trash-can"
       class="p-panel-header-icon p-link"
@@ -24,32 +24,32 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   <div class="ui:p-4 ui:bg-white ui:flex ui:flex-col ui:gap-1">
     @if (file().key) {
-      <sonar-field-description [label]="'Filename' | translate" [field]="file().key" />
+      <sonar-field-description [label]="'Filename' | transloco" [field]="file().key" />
     }
     @if (file().size) {
-      <sonar-field-description [label]="'File Size' | translate" [field]="$any(file().size) | filesize" />
+      <sonar-field-description [label]="'File Size' | transloco" [field]="$any(file().size) | filesize" />
     }
     @if (file().updated) {
       <sonar-field-description
-        [label]="'Updated at' | translate"
+        [label]="'Updated at' | transloco"
         [field]="$any(file().updated) | dateTranslate: 'fullDate'" />
     }
     @let data = $any(file().metadata);
     @if (data.access) {
-      <sonar-field-description [label]="'Access' | translate" [field]="data.access | translate" />
+      <sonar-field-description [label]="'Access' | transloco" [field]="data.access | transloco" />
     }
     @if (data.embargo_date) {
       <sonar-field-description
-        [label]="'Embargo Date' | translate"
+        [label]="'Embargo Date' | transloco"
         [field]="data.embargo_date | dateTranslate: 'fullDate'" />
     }
     @if (data.embargoDate) {
       <sonar-field-description
-        [label]="'Embargo Date' | translate"
+        [label]="'Embargo Date' | transloco"
         [field]="data.embargoDate | dateTranslate: 'fullDate'" />
     }
     <p-divider align="left"
-      ><b>{{ 'Versions' | translate }}</b></p-divider
+      ><b>{{ 'Versions' | transloco }}</b></p-divider
     >
 
     @if (file().versions) {
@@ -70,7 +70,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <p-fileUpload
         [chooseButtonProps]="{ size: 'small' }"
         mode="basic"
-        [chooseLabel]="'A new version' | translate"
+        [chooseLabel]="'A new version' | transloco"
         chooseIcon="fa-solid fa-upload"
         [accept]="$any(file().metadata).mimetype"
         fileLimit="1"
@@ -89,7 +89,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       iconPos="right"
       tabindex="-1"
       [pTooltip]="($any(file.size) | filesize) + ' / ' + ($any(file.updated) | dateTranslate: 'medium')"
-      [title]="'download' | translate"
+      [title]="'download' | transloco"
       [href]="downloadURL(file)"
       icon="fa-solid fa-download"
       text

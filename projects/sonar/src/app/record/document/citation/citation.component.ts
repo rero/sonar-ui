@@ -3,7 +3,7 @@
 import { Clipboard } from '@angular/cdk/clipboard';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { DynamicDialogConfig } from '@openng/optimus-ui/dynamicdialog';
 import { Message } from '@openng/optimus-ui/message';
 import { ApiService } from '@rero/ng-core';
@@ -20,13 +20,13 @@ type Citation = {
 
 @Component({
   selector: 'sonar-citation',
-  imports: [Message, TranslatePipe],
+  imports: [Message, TranslocoPipe],
   templateUrl: './citation.component.html',
 })
 export class CitationComponent implements OnInit {
   private apiService = inject(ApiService);
   private httpClient = inject(HttpClient);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private dynamicDialogConfig = inject(DynamicDialogConfig);
   private clipboard = inject(Clipboard);
 
@@ -46,7 +46,7 @@ export class CitationComponent implements OnInit {
       .pipe(
         catchError((error: HttpErrorResponse) => {
           this.messageType.set('error');
-          this.message.set(this.translateService.instant('An error occurred while loading citation styles'));
+          this.message.set(this.transloco.translate('An error occurred while loading citation styles'));
           console.error('citation-styles error', error);
           return EMPTY;
         }),
@@ -64,7 +64,7 @@ export class CitationComponent implements OnInit {
       .pipe(
         catchError(() => {
           this.messageType.set('error');
-          this.message.set(this.translateService.instant('An error occurred while loading the citation'));
+          this.message.set(this.transloco.translate('An error occurred while loading the citation'));
           this.citation.set(undefined);
           this.selectedStyle.set('');
           return EMPTY;
@@ -92,8 +92,8 @@ export class CitationComponent implements OnInit {
       this.clipboard.copy(text);
     }
     const style = this.styles().find((style: CitationStyle) => style.id === this.selectedStyle());
-    const styleName = style ? this.translateService.instant(style.label) : this.translateService.instant('Unknown');
+    const styleName = style ? this.transloco.translate(style.label) : this.transloco.translate('Unknown');
     this.messageType.set('success');
-    this.message.set(styleName + ': ' + this.translateService.instant('The text has been copied to the clipboard'));
+    this.message.set(styleName + ': ' + this.transloco.translate('The text has been copied to the clipboard'));
   }
 }

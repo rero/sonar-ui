@@ -3,7 +3,7 @@
 
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { ApiService, RecordService } from '@rero/ng-core';
 import type { IQueryOptions, ISuggestionItem } from '@rero/ng-core/editor';
 import { catchError, map, Observable, of } from 'rxjs';
@@ -13,7 +13,7 @@ import { catchError, map, Observable, of } from 'rxjs';
 })
 export class UIAutocompleteService {
   private httpClient: HttpClient = inject(HttpClient);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private apiService: ApiService = inject(ApiService);
   private recordService: RecordService = inject(RecordService);
 
@@ -50,7 +50,7 @@ export class UIAutocompleteService {
             });
           }
           if (queryOptions.allowAdd == true && !toReturn.some((item) => item.value === query)) {
-            const label = `<span>${this.translateService.instant('New')}:</span>&nbsp;${query}`;
+            const label = `<span>${this.transloco.translate('New')}:</span>&nbsp;${query}`;
             toReturn.push({ label: label, value: query });
           }
           return toReturn;

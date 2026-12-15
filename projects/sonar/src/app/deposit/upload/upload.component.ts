@@ -3,7 +3,7 @@
 import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -15,7 +15,7 @@ import { DepositStore, DepositStoreType } from '../deposit.store';
 @Component({
   selector: 'sonar-deposit-upload',
   templateUrl: './upload.component.html',
-  imports: [StepComponent, Bind, Button, RouterLink, UploadFilesComponent, TranslatePipe],
+  imports: [StepComponent, Bind, Button, RouterLink, UploadFilesComponent, TranslocoPipe],
 })
 export class UploadComponent {
   private store = inject(DepositStore) as DepositStoreType;

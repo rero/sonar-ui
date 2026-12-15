@@ -13,7 +13,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   @if (record().metadata.description) {
     @for (desc of $any(record().metadata.description); track $index) {
       <p>
-        <span class="ui:font-bold">{{ 'lang_' + desc.language | translate | ucfirst }}</span>
+        <span class="ui:font-bold">{{ 'lang_' + desc.language | transloco | ucfirst }}</span>
         <span [innerHtml]="desc.value | markdown"></span>
       </p>
     }

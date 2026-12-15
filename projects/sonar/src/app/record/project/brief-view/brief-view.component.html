@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <div class="ui:flex ui:gap-1">
     <p-tag [value]="$any(record().metadata.organisation).name" />
     @if (validationSeverity) {
-      <p-tag [severity]="validationSeverity" [value]="$any(record().metadata.validation).status | translate" />
+      <p-tag [severity]="validationSeverity" [value]="$any(record().metadata.validation).status | transloco" />
     }
   </div>
   <span>

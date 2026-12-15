@@ -7,7 +7,7 @@ import { Component, computed, inject, input, model, signal } from '@angular/core
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button, ButtonDirective } from '@openng/optimus-ui/button';
 import { Carousel } from '@openng/optimus-ui/carousel';
@@ -38,12 +38,12 @@ import { File, previewFile } from '../../../type/fileType';
     ButtonDirective,
     Paginator,
     Dialog,
-    TranslatePipe,
+    TranslocoPipe,
     FaIconClassPipe,
   ],
 })
 export class OtherFilesComponent {
-  private readonly translateService = inject(TranslateService);
+  private readonly transloco = inject(TranslocoService);
   private readonly recordService = inject(RecordService);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly breakpointObserver = inject(BreakpointObserver);
@@ -68,11 +68,11 @@ export class OtherFilesComponent {
     const remoteTotal = this.files()?.length ?? 0;
     const totalFiltered = this.filteredFiles().length;
     if (totalFiltered === remoteTotal) {
-      return this.translateService.instant('{{ total }} results', { total: remoteTotal });
+      return this.transloco.translate('{{ total }} results', { total: remoteTotal });
     }
     return totalFiltered === 0
-      ? this.translateService.instant('no result')
-      : this.translateService.instant('{{ total }} results of {{ remoteTotal }}', {
+      ? this.transloco.translate('no result')
+      : this.transloco.translate('{{ total }} results of {{ remoteTotal }}', {
           total: totalFiltered,
           remoteTotal,
         });

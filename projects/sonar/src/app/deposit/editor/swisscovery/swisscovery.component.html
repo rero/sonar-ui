@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     [ngModel]="scType()"
     (ngModelChange)="scType.set($event)"
     optionLabel="name"
-    [placeholder]="'Search in ...' | translate" />
+    [placeholder]="'Search in ...' | transloco" />
   <p-inputgroup>
     <input
       type="text"
@@ -33,10 +33,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     @if (hasSwisscoveryResult()) {
       <div class="ui:flex ui:flex-col ui:gap-2">
         <dl class="metadata">
-          <dt>{{ 'Title' | translate }}</dt>
-          <dd>{{ scResult()?.metadata?.title ? scResult().metadata.title : ('no title' | translate) }}</dd>
+          <dt>{{ 'Title' | transloco }}</dt>
+          <dd>{{ scResult()?.metadata?.title ? scResult().metadata.title : ('no title' | transloco) }}</dd>
           @if (scResult()?.contributors) {
-            <dt>{{ 'Contributors' | translate }}</dt>
+            <dt>{{ 'Contributors' | transloco }}</dt>
             <dd>
               <ul>
                 @for (contributor of scResult().contributors; track $index) {
@@ -46,10 +46,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             </dd>
           }
         </dl>
-        <p-button (onClick)="save()" [label]="'Import' | translate" />
+        <p-button (onClick)="save()" [label]="'Import' | transloco" />
       </div>
     } @else {
-      <p-message severity="warn">{{ 'No result found' | translate }}</p-message>
+      <p-message severity="warn">{{ 'No result found' | transloco }}</p-message>
     }
   }
 </div>

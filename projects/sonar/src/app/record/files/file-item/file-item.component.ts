@@ -3,7 +3,7 @@
 
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, output } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { PrimeTemplate } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button, ButtonDirective } from '@openng/optimus-ui/button';
@@ -32,7 +32,7 @@ import { RecordFile, RecordFileMeta } from '../upload-files/upload-files.compone
     FileUpload,
     ButtonDirective,
     Tooltip,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     FilesizePipe,
   ],
@@ -40,7 +40,7 @@ import { RecordFile, RecordFileMeta } from '../upload-files/upload-files.compone
 export class FileItemComponent {
   appConfigService: AppConfigService = inject(AppConfigService);
   dialogService: DialogService = inject(DialogService);
-  translateService: TranslateService = inject(TranslateService);
+  transloco: TranslocoService = inject(TranslocoService);
 
   // file to display
   file = input.required<RecordFile>();
@@ -61,7 +61,7 @@ export class FileItemComponent {
     // Loaded on demand, so Formly stays out of the initial bundle.
     const { FileItemEditorComponent } = await import('../file-item-editor/file-item-editor.component');
     const modalRef = this.dialogService.open(FileItemEditorComponent, {
-      header: this.translateService.instant('Metadata Editor'),
+      header: this.transloco.translate('Metadata Editor'),
       modal: true,
       data: {
         file: this.file(),

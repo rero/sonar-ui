@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Injectable } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { Bucket, IFilter, RecordService } from '@rero/ng-core';
 import { map, Observable, of } from 'rxjs';
 
@@ -9,7 +9,7 @@ import { map, Observable, of } from 'rxjs';
   providedIn: 'root',
 })
 export class BucketNameService {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private recordService: RecordService = inject(RecordService);
 
   private languageMap = {
@@ -35,25 +35,25 @@ export class BucketNameService {
     }
     switch (item.aggregationKey) {
       case 'language':
-        return this.translateService.stream(`lang_${item.key}`);
+        return this.transloco.selectTranslate(`lang_${item.key}`);
       case 'document_type':
-        return this.translateService.stream(`document_type_${item.key}`);
+        return this.transloco.selectTranslate(`document_type_${item.key}`);
       case 'status':
-        return this.translateService.stream(`deposit_status_${item.key}`);
+        return this.transloco.selectTranslate(`deposit_status_${item.key}`);
       case 'subdivision':
         return this.resolveRecordName('subdivisions', item.key);
       case 'collection':
       case 'collection_view':
         return this.resolveRecordName('collections', item.key);
       default:
-        return this.translateService.stream(item.key);
+        return this.transloco.selectTranslate(item.key);
     }
   }
 
   private resolveRecordName(type: string, pid: string): Observable<string> {
     return this.recordService.getRecord(type, pid).pipe(
       map((record: { metadata: { name?: { language: string; value: string }[]; label?: string } }) => {
-        const currentLang = this.translateService.getCurrentLang();
+        const currentLang = this.transloco.getActiveLang();
         if (record.metadata.name && currentLang in this.languageMap) {
           const encodedLanguage = this.languageMap[currentLang as keyof typeof this.languageMap];
           const match = record.metadata.name.find(

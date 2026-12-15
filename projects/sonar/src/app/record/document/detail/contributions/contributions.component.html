@@ -11,11 +11,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       }
     </ul>
     @if (showMore() && contributors.length > contributorsLength()) {
-      <a href="#" (click)="showMoreContributors($event)"> {{ 'Show more' | translate }}&hellip; </a>
+      <a href="#" (click)="showMoreContributors($event)"> {{ 'Show more' | transloco }}&hellip; </a>
     }
   } @else {
     <dl class="metadata">
-      <dt>{{ 'Conference' | translate }}</dt>
+      <dt>{{ 'Conference' | transloco }}</dt>
       <dd>
         <ul class="ui:list-none">
           @for (contributor of contributors | slice: 0 : contributorsLength(); track $index) {

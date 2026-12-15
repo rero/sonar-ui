@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <div class="ui:flex ui:flex-col ui:gap-2">
   <h4>{{ record().metadata.first_name }} {{ record().metadata.last_name }}</h4>
   <div>
-    <p-tag [value]="'role_' + record().metadata.role | translate" />
+    <p-tag [value]="'role_' + record().metadata.role | transloco" />
   </div>
   <div class="ui:flex ui:gap-2">
     <span>{{ record().metadata.email }}</span>
@@ -14,7 +14,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     } @else {
       <span class="text-info ui:ml-2">
         <i class="fa-solid fa-circle-info"></i>
-        {{ 'This user has no organisation' | translate }}
+        {{ 'This user has no organisation' | transloco }}
       </span>
     }
     @if (record().metadata.subdivision) {

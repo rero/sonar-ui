@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 @switch (identifier().field) {
   @case ('identifiedBy') {
     <p-tag severity="secondary" class="ui:mr-1">
-      {{ (identifier().source ? identifier().source : (identifier().type | translate)) | uppercase }}
+      {{ (identifier().source ? identifier().source : (identifier().type | transloco)) | uppercase }}
     </p-tag>
     @if (identifier().link) {
       <a [href]="identifier().link" [title]="externalLinkText" target="_blank">{{ identifier().value }}</a>
@@ -21,12 +21,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     @if (identifier().link) {
       <p-tag severity="secondary" class="ui:mr-1">
         <a [title]="externalLinkText" [href]="identifier().link">{{
-          (identifier().source ? identifier().source : (identifier().type | translate)) | uppercase
+          (identifier().source ? identifier().source : (identifier().type | transloco)) | uppercase
         }}</a>
       </p-tag>
     } @else {
       <p-tag severity="secondary">
-        {{ (identifier().source ? identifier().source : (identifier().type | translate)) | uppercase }}
+        {{ (identifier().source ? identifier().source : (identifier().type | transloco)) | uppercase }}
       </p-tag>
     }
   }

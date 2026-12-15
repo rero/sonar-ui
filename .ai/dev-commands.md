@@ -38,7 +38,10 @@ pnpm run format:check
 
 ## Translations
 
-Extract the translation keys:
+Extract the translation keys of the application, without the specs, into
+the Weblate template `projects/sonar/translations/messages.json`, with the
+Transloco keys manager (`scripts/extract-messages.mjs`). The CI runs it every
+night; the language files are edited by Weblate only:
 
 pnpm run extract_messages
 

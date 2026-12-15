@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { AsyncPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { DetailUrl, RecordData } from '@rero/ng-core';
@@ -11,7 +11,7 @@ import { LanguageValuePipe } from '../../pipe/language-value.pipe';
 
 @Component({
   templateUrl: './user.component.html',
-  imports: [Bind, Tag, AsyncPipe, TranslatePipe, LanguageValuePipe],
+  imports: [Bind, Tag, AsyncPipe, TranslocoPipe, LanguageValuePipe],
 })
 export class UserComponent {
   record = input.required<RecordData>();

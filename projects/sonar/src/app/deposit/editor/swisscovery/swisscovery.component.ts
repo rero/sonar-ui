@@ -4,7 +4,7 @@
 import { HttpClient, HttpErrorResponse, HttpParams, HttpResponse } from '@angular/common/http';
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -33,24 +33,24 @@ type ScResult = { metadata?: { title?: string }; contributors?: { name: string }
     InputGroupAddon,
     Button,
     Message,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class SwisscoveryComponent {
   private spinner = inject(NgxSpinnerService);
   private apiService = inject(ApiService);
   private httpClient = inject(HttpClient);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private messageService = inject(MessageService);
 
   data = output<ScResult | null>();
 
   types = signal<ScType[]>([
-    { name: this.translateService.instant('Everywhere'), code: 'all_for_ui' },
-    { name: this.translateService.instant('DOI'), code: 'digital_object_identifier' },
-    { name: this.translateService.instant('ID swisscovery (MARC 001)'), code: 'mms_id' },
-    { name: this.translateService.instant('ISBN'), code: 'isbn' },
-    { name: this.translateService.instant('ISSN'), code: 'issn' },
+    { name: this.transloco.translate('Everywhere'), code: 'all_for_ui' },
+    { name: this.transloco.translate('DOI'), code: 'digital_object_identifier' },
+    { name: this.transloco.translate('ID swisscovery (MARC 001)'), code: 'mms_id' },
+    { name: this.transloco.translate('ISBN'), code: 'isbn' },
+    { name: this.transloco.translate('ISSN'), code: 'issn' },
   ]);
 
   searchTerms = signal('');
@@ -102,8 +102,8 @@ export class SwisscoveryComponent {
           this.scResult.set(null);
           this.messageService.add({
             severity: 'error',
-            summary: this.translateService.instant('Error'),
-            detail: this.translateService.instant(
+            summary: this.transloco.translate('Error'),
+            detail: this.transloco.translate(
               'Your request to the external server has failed. Try again later ({{ statusCode }})',
               { statusCode: err.status },
             ),

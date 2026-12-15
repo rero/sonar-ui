@@ -63,19 +63,22 @@ describe('computeSomething', () => {
   interface over `MockedObject<T>` for partial mocks, rather than `any`.
 - `.compileComponents()` is unnecessary.
 
-## @ngx-translate/core in tests
+## Transloco in tests
 
-`@ngx-translate/core` 18 is standalone only — `TranslateModule` no longer
-exists. Register it with `provideTranslateService()` in `providers`:
+Register Transloco with `provideCoreTranslateTesting(translations?, lang?)`
+from `@rero/ng-core`: its translations are synchronous and loaded
+beforehand, without HTTP request.
 
 ```ts
 TestBed.configureTestingModule({
   imports: [MyComponent],
-  providers: [provideTranslateService()],
+  providers: [provideCoreTranslateTesting({ fr: { Search: 'Rechercher' } })],
 });
+TestBed.inject(TranslocoService).setActiveLang('fr');
 ```
 
-`setDefaultLang()` was removed: use `setFallbackLang()`.
+A missing key renders as itself. Give the translations through the helper
+rather than `TranslocoService.setTranslation()`.
 
 ## @ngx-formly/core/testing
 

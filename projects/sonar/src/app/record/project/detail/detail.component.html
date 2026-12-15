@@ -5,32 +5,32 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 @if (record(); as record) {
   <h1>{{ record.metadata.name }}</h1>
   <div class="ui:flex-col ui:flex ui:gap-2">
-    <sonar-field-description [label]="'Description' | translate" [field]="record.metadata.description">
+    <sonar-field-description [label]="'Description' | transloco" [field]="record.metadata.description">
       <ng-template let-description pTemplate="template">
         <span [innerHtml]="description | nl2br"></span>
       </ng-template>
     </sonar-field-description>
 
     <sonar-field-description
-      [label]="'Start date' | translate"
+      [label]="'Start date' | transloco"
       [field]="$any(record.metadata.startDate) | dateTranslate: 'longDate'" />
 
     <sonar-field-description
-      [label]="'End date' | translate"
+      [label]="'End date' | transloco"
       [field]="$any(record.metadata.endDate) | dateTranslate: 'longDate'" />
 
-    <sonar-field-description [label]="'Identifier' | translate" [field]="record.metadata.identifiedBy">
+    <sonar-field-description [label]="'Identifier' | transloco" [field]="record.metadata.identifiedBy">
       <ng-template let-identifiedBy pTemplate="template">
         <sonar-record-identifier type="identifiedBy" [data]="identifiedBy" />
       </ng-template>
     </sonar-field-description>
 
-    <sonar-field-description [label]="'Investigators' | translate" [field]="record.metadata.investigators">
+    <sonar-field-description [label]="'Investigators' | transloco" [field]="record.metadata.investigators">
       <ng-template let-investigator pTemplate="template">
         {{ investigator.agent.preferred_name }}
         (
         @for (role of investigator.role; track $index; let last = $last) {
-          {{ role | translate }}
+          {{ role | transloco }}
           @if (!last) {
             ,&nbsp;
           }
@@ -49,7 +49,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </sonar-field-description>
 
     <sonar-field-description
-      [label]="'Funding organisations' | translate"
+      [label]="'Funding organisations' | transloco"
       [field]="record.metadata.funding_organisations">
       <ng-template let-funding_organisation pTemplate="template">
         {{ funding_organisation.agent.preferred_name }}
@@ -60,7 +60,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </sonar-field-description>
   </div>
 
-  <h4>{{ 'Linked documents' | translate }}</h4>
+  <h4>{{ 'Linked documents' | transloco }}</h4>
   <ul class="ui:list-none">
     @for (document of $any(record.metadata.documents); track $index) {
       <li>

@@ -4,7 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @if (validation()) {
   @if (user() && (isModerator() || isOwner())) {
-    <p-panel [header]="'Validation' | translate">
+    <p-panel [header]="'Validation' | transloco">
       <div class="ui:flex ui:flex-col ui:gap-2 ui:justify-center ui:p-2">
         @if (status() === validationStatus.IN_PROGRESS || status() === validationStatus.ASK_FOR_CHANGES) {
           <p-message class="ui:w-full" severity="warn">
@@ -14,24 +14,24 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 href="#"
                 class="alert-link"
                 (click)="$event.preventDefault(); updateValidation(validationAction.PUBLISH)"
-                >{{ 'Submit it' | translate }}</a
+                >{{ 'Submit it' | transloco }}</a
               >.
             }
           </p-message>
         }
         @if (status() === validationStatus.TO_VALIDATE) {
           <p-message class="ui:w-full" severity="warn">
-            {{ 'The record is in validation. It will be reviewed by a moderator before publishing.' | translate }}
+            {{ 'The record is in validation. It will be reviewed by a moderator before publishing.' | transloco }}
           </p-message>
         }
         @if (status() === validationStatus.REJECTED) {
           <p-message class="ui:w-full" severity="error">
-            {{ 'The record has been rejected after a review from a moderator.' | translate }}
+            {{ 'The record has been rejected after a review from a moderator.' | transloco }}
           </p-message>
         }
         @if (status() === validationStatus.VALIDATED) {
           <p-message class="ui:w-full" severity="success">
-            {{ 'The record is published.' | translate }}
+            {{ 'The record is published.' | transloco }}
           </p-message>
         }
         @if (status() === validationStatus.TO_VALIDATE && isModerator()) {
@@ -40,45 +40,45 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             class="ui:min-w-lg ui:my-4"
             pTextarea
             [autoResize]="true"
-            [placeholder]="'Leave a comment...' | translate"></textarea>
+            [placeholder]="'Leave a comment...' | transloco"></textarea>
           <div class="ui:flex ui:justify-center">
             <p-buttongroup class="ui:mx-auto">
               <p-button
                 size="large"
                 severity="success"
                 (onClick)="updateValidation(validationAction.APPROVE)"
-                [label]="'Approve' | translate" />
+                [label]="'Approve' | transloco" />
               <p-button
                 size="large"
                 severity="warn"
                 (onClick)="updateValidation(validationAction.ASK_FOR_CHANGES)"
-                [label]="'Ask for changes' | translate" />
+                [label]="'Ask for changes' | transloco" />
               <p-button
                 size="large"
                 severity="danger"
                 (onClick)="updateValidation(validationAction.REJECT)"
-                [label]="'Reject' | translate" />
+                [label]="'Reject' | transloco" />
             </p-buttongroup>
           </div>
         }
         @if (logs()) {
           <p-button
             variant="text"
-            [label]="(showLogs() ? 'Hide logs' : 'Show logs') | translate"
+            [label]="(showLogs() ? 'Hide logs' : 'Show logs') | transloco"
             (onClick)="showLogs.set(!showLogs())" />
           @if (showLogs()) {
             <p-table [value]="logs()!" [tableStyle]="{ 'min-width': '50rem' }">
               <ng-template #header>
                 <tr>
-                  <th class="ui:align-top">{{ 'Status' | translate }}</th>
-                  <th class="ui:align-top">{{ 'Date' | translate }}</th>
-                  <th class="ui:align-top">{{ 'User' | translate }}</th>
-                  <th class="ui:align-top">{{ 'Comment' | translate }}</th>
+                  <th class="ui:align-top">{{ 'Status' | transloco }}</th>
+                  <th class="ui:align-top">{{ 'Date' | transloco }}</th>
+                  <th class="ui:align-top">{{ 'User' | transloco }}</th>
+                  <th class="ui:align-top">{{ 'Comment' | transloco }}</th>
                 </tr>
               </ng-template>
               <ng-template #body let-log>
                 <tr>
-                  <td class="ui:align-top">{{ log.status | translate }}</td>
+                  <td class="ui:align-top">{{ log.status | transloco }}</td>
                   <td class="ui:align-top">{{ log.date | dateTranslate: 'medium' }}</td>
                   <td class="ui:align-top">{{ log.user.name }}</td>
                   <td class="ui:align-top" [innerHtml]="log.comment | nl2br"></td>

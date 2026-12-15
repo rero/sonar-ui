@@ -7,10 +7,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { FieldType, FormlyModule } from '@ngx-formly/core';
-import { TranslateLoader as BaseTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { DialogModule } from '@openng/optimus-ui/dialog';
-import { CoreConfigService, CoreTranslateLoader } from '@rero/ng-core';
+import { CoreConfigService, provideCoreTranslateTesting } from '@rero/ng-core';
 import { depositTestingService } from 'projects/sonar/tests/utils';
 import { EMPTY, of } from 'rxjs';
 
@@ -73,9 +72,7 @@ describe('EditorComponent', () => {
         EditorComponent,
       ],
       providers: [
-        provideTranslateService({
-          loader: { provide: BaseTranslateLoader, useClass: CoreTranslateLoader },
-        }),
+        provideCoreTranslateTesting(),
         { provide: CoreConfigService, useClass: AppConfigService },
         MessageService,
         ConfirmationService,

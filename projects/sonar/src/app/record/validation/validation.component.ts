@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, effect, ElementRef, inject, input, signal, viewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -14,6 +13,7 @@ import { Textarea } from '@openng/optimus-ui/textarea';
 import {
   CONFIG,
   Error as CoreError,
+  CoreLocaleService,
   DateTranslatePipe,
   JsonObject,
   Nl2brPipe,
@@ -21,7 +21,7 @@ import {
   RecordService,
 } from '@rero/ng-core';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { finalize, map, startWith } from 'rxjs/operators';
+import { finalize } from 'rxjs/operators';
 
 import { validation_action, validation_status } from '../../enum/validation';
 import { AppStore, AppStoreType } from '../../store/app.store';
@@ -37,7 +37,7 @@ import { AppStore, AppStoreType } from '../../store/app.store';
     ButtonGroup,
     Button,
     TableModule,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     Nl2brPipe,
   ],
@@ -45,7 +45,8 @@ import { AppStore, AppStoreType } from '../../store/app.store';
 export class ValidationComponent {
   private readonly store = inject(AppStore) as AppStoreType;
   private readonly recordService = inject(RecordService);
-  private readonly translateService = inject(TranslateService);
+  private readonly transloco = inject(TranslocoService);
+  private readonly localeService = inject(CoreLocaleService);
   private readonly messageService = inject(MessageService);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly spinner = inject(NgxSpinnerService);
@@ -66,17 +67,11 @@ export class ValidationComponent {
   status = computed(() => this.validation()?.['status'] as validation_status | undefined);
   logs = computed(() => this.validation()?.['logs'] as JsonObject[] | undefined);
 
-  private currentLang = toSignal(
-    this.translateService.onLangChange.pipe(
-      map((e) => e.lang),
-      startWith(this.translateService.getCurrentLang()),
-    ),
-  );
-
   translatedStatusMessage = computed(() => {
-    this.currentLang();
-    const translatedStatus = this.status() ? this.translateService.instant(this.status()!) : '';
-    return this.translateService.instant('The record is currently in status "{{ status }}".', {
+    // Translate again once the translations of a new language are loaded.
+    this.localeService.lang();
+    const translatedStatus = this.status() ? this.transloco.translate(this.status()!) : '';
+    return this.transloco.translate('The record is currently in status "{{ status }}".', {
       status: translatedStatus,
     });
   });
@@ -90,8 +85,8 @@ export class ValidationComponent {
 
   updateValidation(action: string): void {
     this.confirmationService.confirm({
-      header: this.translateService.instant('validation_action_' + action),
-      message: this.translateService.instant('Do you really want to do this action?'),
+      header: this.transloco.translate('validation_action_' + action),
+      message: this.transloco.translate('Do you really want to do this action?'),
       closable: false,
       rejectButtonStyleClass: 'p-button-text',
       accept: () => {
@@ -115,14 +110,14 @@ export class ValidationComponent {
               this.validation.set((response as RecordData).metadata['validation'] as JsonObject);
               this.messageService.add({
                 severity: 'success',
-                detail: this.translateService.instant('Review has been done successfully!'),
+                detail: this.transloco.translate('Review has been done successfully!'),
                 life: CONFIG.MESSAGE_LIFE,
               });
             },
             error: (error: CoreError) => {
               this.messageService.add({
                 severity: 'error',
-                summary: this.translateService.instant('Error'),
+                summary: this.transloco.translate('Error'),
                 detail: error.title,
                 sticky: true,
                 closable: true,

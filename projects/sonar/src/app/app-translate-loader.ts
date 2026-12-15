@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { inject, Injectable } from '@angular/core';
-import { TranslationObject } from '@ngx-translate/core';
+import { ApplicationInitStatus, inject, Service } from '@angular/core';
+import { Translation } from '@jsverse/transloco';
 import { CORE_TRANSLATION_LOADERS, CoreConfigService, CoreTranslateLoader, TranslationLoaderFn } from '@rero/ng-core';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { from, Observable } from 'rxjs';
+import { map, switchMap } from 'rxjs/operators';
 
 import { AppConfigService } from './app-config.service';
 import { UserOrganisation } from './models';
@@ -40,10 +40,10 @@ const ngCoreI18n =
  * @returns The translations, with the custom field labels applied.
  */
 export function withCustomFieldLabels(
-  translations: TranslationObject,
+  translations: Translation,
   organisation: UserOrganisation | null,
   bibLanguage?: string,
-): TranslationObject {
+): Translation {
   const result = { ...translations };
 
   // Indexes of the custom fields configurable on an organisation.
@@ -60,10 +60,11 @@ export function withCustomFieldLabels(
   return result;
 }
 
-@Injectable()
+@Service({ autoProvided: false })
 export class AppTranslateLoader extends CoreTranslateLoader {
   private appConfigService = inject(AppConfigService);
   private appStore = inject(AppStore) as AppStoreType;
+  private initStatus = inject(ApplicationInitStatus);
 
   constructor() {
     super();
@@ -77,13 +78,15 @@ export class AppTranslateLoader extends CoreTranslateLoader {
   }
 
   /**
-   * The organisation of the logged user is loaded by the application initializer, before
-   * the first language is used, and stays the same for the whole session.
+   * The organisation of the logged user is loaded by an application initializer and stays
+   * the same for the whole session. ng-core loads the default language from its own
+   * initializer, so the translations wait for all the initializers to be done.
    */
-  override getTranslation(lang: string): Observable<TranslationObject> {
+  override getTranslation(lang: string): Observable<Translation> {
     const bibLanguage = this.appConfigService.languagesMap.find((item) => item.code === lang)?.bibCode;
-    return super
-      .getTranslation(lang)
-      .pipe(map((translations) => withCustomFieldLabels(translations, this.appStore.organisation(), bibLanguage)));
+    return from(this.initStatus.donePromise).pipe(
+      switchMap(() => super.getTranslation(lang)),
+      map((translations) => withCustomFieldLabels(translations, this.appStore.organisation(), bibLanguage)),
+    );
   }
 }

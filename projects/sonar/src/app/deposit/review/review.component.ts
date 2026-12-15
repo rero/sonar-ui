@@ -4,7 +4,7 @@ import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -20,11 +20,11 @@ import { DepositStore, DepositStoreType } from '../deposit.store';
 @Component({
   selector: 'sonar-deposit-review',
   templateUrl: './review.component.html',
-  imports: [Bind, Panel, ReactiveFormsModule, Textarea, FormsModule, Button, TranslatePipe],
+  imports: [Bind, Panel, ReactiveFormsModule, Textarea, FormsModule, Button, TranslocoPipe],
 })
 export class ReviewComponent {
   private confirmationService = inject(ConfirmationService);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private store = inject(DepositStore) as DepositStoreType;
   private messageService = inject(MessageService);
   private router = inject(Router);
@@ -36,8 +36,8 @@ export class ReviewComponent {
 
   review(action: string, edit = false): void {
     this.confirmationService.confirm({
-      header: this.translateService.instant('deposit_log_action_' + action),
-      message: this.translateService.instant('Do you really want to do this action?'),
+      header: this.transloco.translate('deposit_log_action_' + action),
+      message: this.transloco.translate('Do you really want to do this action?'),
       closable: false,
       accept: () => {
         this.store
@@ -47,7 +47,7 @@ export class ReviewComponent {
             const deposit = result as Deposit;
             this.messageService.add({
               severity: 'success',
-              detail: this.translateService.instant('Review has been done successfully!'),
+              detail: this.transloco.translate('Review has been done successfully!'),
               life: CONFIG.MESSAGE_LIFE,
             });
             if (edit) {

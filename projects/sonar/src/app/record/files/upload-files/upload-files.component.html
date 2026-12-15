@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <ngx-spinner name="file-upload" color="#fff" size="medium" type="ball-zig-zag" [fullScreen]="true">
   <p class="ui:text-white">
-    {{ 'Loading...' | translate }}
+    {{ 'Loading...' | transloco }}
     @if (fileUpload()?.files?.length > 0) {
       ({{ nUploadedFiles() }} / {{ fileUpload().files.length }})
     }
@@ -14,7 +14,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 @if (files() !== null) {
   <div class="ui:flex ui:flex-col ui:gap-2">
-    <h5>{{ 'Upload Files' | translate }}</h5>
+    <h5>{{ 'Upload Files' | transloco }}</h5>
     <p-fileUpload
       [disabled]="reachMaxFileLimit()"
       styleClass="ui:[&>.p-fileupload-header]:flex-col ui:[&>.p-fileupload-header]:items-start"
@@ -22,7 +22,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       [auto]="true"
       [multiple]="true"
       name="uploadFiles"
-      [chooseLabel]="'Add file' | translate"
+      [chooseLabel]="'Add file' | transloco"
       [customUpload]="true"
       (uploadHandler)="uploadHandler($event, '')"
       mode="advanced"
@@ -34,7 +34,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             'By uploading a file, I declare that I am aware of the terms and
           conditions of the copyright transfer agreement governing the
           publication of the respective document, and that the deposit of its
-          full-text content in the current platform is compatible with those.' | translate
+          full-text content in the current platform is compatible with those.' | transloco
           }}
         </p>
       </ng-template>
@@ -44,7 +44,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <ng-template #content let-file>
         @if (reachMaxFileLimit()) {
           <p-message severity="error">{{
-            'The maximum number of files is reached. No additional upload is allowed.' | translate
+            'The maximum number of files is reached. No additional upload is allowed.' | transloco
           }}</p-message>
         }
       </ng-template>
@@ -53,7 +53,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <div class="ui:flex ui:items-center ui:justify-center ui:flex-col ui:p-2">
             <i
               class="fa-solid fa-cloud-arrow-up ui:!inline-flex ui:!items-center ui:!justify-center ui:!aspect-square ui:!w-28 ui:!border-2 ui:!rounded-full ui:!text-4xl ui:!text-muted-color"></i>
-            <p class="ui:mt-6 ui:mb-0">{{ 'Drag and drop files to here to upload.' | translate }}</p>
+            <p class="ui:mt-6 ui:mb-0">{{ 'Drag and drop files to here to upload.' | transloco }}</p>
           </div>
         }
       </ng-template>
@@ -66,13 +66,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         #orderList
         [value]="files()!"
         (onReorder)="reorder()"
-        [header]="'Uploaded Files' | translate"
+        [header]="'Uploaded Files' | transloco"
         [filterBy]="files()!.length > 5 ? 'label' : null"
         [dragdrop]="false"
         controlsPosition="right"
         class="ui:[&_.p-orderlist-list-container]:flex-grow"
         metaKeySelection="true"
-        [filterPlaceholder]="'Filter by label' | translate">
+        [filterPlaceholder]="'Filter by label' | transloco">
         <ng-template let-file pTemplate="item">
           <sonar-file-item
             class="ui:flex-grow"

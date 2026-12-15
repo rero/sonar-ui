@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { UpperCasePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 
@@ -15,11 +15,11 @@ import { Identifier } from '../../type/documentType';
 @Component({
   selector: 'sonar-record-identifier',
   templateUrl: './identifier.component.html',
-  imports: [Bind, Tag, UpperCasePipe, TranslatePipe],
+  imports: [Bind, Tag, UpperCasePipe, TranslocoPipe],
 })
 export class IdentifierComponent {
   private store = inject(AppStore) as AppStoreType;
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /** Type of field (agent, identifiedBy) */
   type = input.required<string>();
@@ -31,7 +31,7 @@ export class IdentifierComponent {
 
   /** Return the title link for external url */
   get externalLinkText(): string {
-    return this.translateService.instant('External link to the source');
+    return this.transloco.translate('External link to the source');
   }
 
   /** Process data */

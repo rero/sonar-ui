@@ -4,13 +4,13 @@ import { DatePipe } from '@angular/common';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { ApplicationConfig, inject, provideAppInitializer, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { provideOptimus } from '@openng/optimus-ui/config';
-import { CoreConfigService, NgCoreTranslateService, provideCore, withDialogs, withPageTitle } from '@rero/ng-core';
+import { CoreConfigService, provideCore, withDialogs, withPageTitle, withTranslations } from '@rero/ng-core';
 
+import { environment } from '../environments/environment';
 import { AppConfigService } from './app-config.service';
+import { APP_LOCALES } from './app-locales';
 import { AppTranslateLoader } from './app-translate-loader';
-import { AppTranslateService } from './app-translate.service';
 import { routes } from './app.routes';
 import { optimusUISonarConfig } from './optimus-ui-config';
 import { LanguageValuePipe } from './pipe/language-value.pipe';
@@ -19,12 +19,12 @@ import { AppStore } from './store/app.store';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
-    provideCore(withDialogs(), withPageTitle()),
+    provideCore(
+      withTranslations({ availableLangs: environment.languages, loader: AppTranslateLoader, locales: APP_LOCALES }),
+      withDialogs(),
+      withPageTitle(),
+    ),
     provideRouter(routes),
-    provideTranslateService({
-      loader: provideTranslateLoader(AppTranslateLoader),
-    }),
-    { provide: NgCoreTranslateService, useExisting: AppTranslateService },
     provideOptimus(optimusUISonarConfig),
     provideHttpClient(withXhr()),
     {

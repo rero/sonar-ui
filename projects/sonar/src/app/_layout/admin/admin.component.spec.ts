@@ -3,10 +3,10 @@
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
-import { TranslateLoader as BaseTranslateLoader, provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { MenubarModule } from '@openng/optimus-ui/menubar';
-import { CoreConfigService, CoreTranslateLoader } from '@rero/ng-core';
+import { CoreConfigService, provideCoreTranslateTesting } from '@rero/ng-core';
 import { depositTestingService } from 'projects/sonar/tests/utils';
 
 import { AppConfigService } from '../../app-config.service';
@@ -21,13 +21,7 @@ describe('AdminComponent', () => {
     await TestBed.configureTestingModule({
       imports: [RouterModule.forRoot([]), MenubarModule, AdminComponent],
       providers: [
-        provideTranslateService({
-          defaultLanguage: 'en',
-          loader: {
-            provide: BaseTranslateLoader,
-            useClass: CoreTranslateLoader,
-          },
-        }),
+        provideCoreTranslateTesting(),
         { provide: CoreConfigService, useClass: AppConfigService },
         MessageService,
         { provide: DepositService, useValue: depositTestingService },
@@ -37,7 +31,7 @@ describe('AdminComponent', () => {
   });
 
   beforeEach(() => {
-    TestBed.inject(TranslateService).use('en');
+    TestBed.inject(TranslocoService).setActiveLang('en');
     fixture = TestBed.createComponent(AdminComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

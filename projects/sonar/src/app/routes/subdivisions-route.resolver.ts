@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject } from '@angular/core';
 import { ResolveFn } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { RecordData, RecordType } from '@rero/ng-core';
+import { _, RecordData, RecordType } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { BriefViewComponent as SubdivisionBriefViewComponent } from '../record/subdivision/brief-view/brief-view.component';

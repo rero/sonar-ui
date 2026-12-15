@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, ResolveFn, Routes, UrlSegment } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { Bucket, DetailComponent, IFilter, RecordData, RecordSearchPageComponent } from '@rero/ng-core';
+import { _, Bucket, DetailComponent, IFilter, RecordData, RecordSearchPageComponent } from '@rero/ng-core';
 import { of } from 'rxjs';
 import { map } from 'rxjs/operators';
 
