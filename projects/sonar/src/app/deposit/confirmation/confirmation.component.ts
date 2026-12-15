@@ -3,7 +3,7 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Message } from '@openng/optimus-ui/message';
@@ -17,14 +17,14 @@ import { DepositService } from '../deposit.service';
 @Component({
   selector: 'sonar-deposit-confirmation',
   templateUrl: './confirmation.component.html',
-  imports: [Bind, Message, RouterLink, TranslatePipe],
+  imports: [Bind, Message, RouterLink, TranslocoPipe],
 })
 export class ConfirmationComponent {
   private messageService: MessageService = inject(MessageService);
   private route: ActivatedRoute = inject(ActivatedRoute);
   private depositService: DepositService = inject(DepositService);
   private router: Router = inject(Router);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private store = inject(AppStore) as AppStoreType;
 
   deposit = toSignal(
@@ -34,7 +34,7 @@ export class ConfirmationComponent {
       catchError(() => {
         this.messageService.add({
           severity: 'success',
-          detail: this.translateService.instant('Deposit not found'),
+          detail: this.transloco.translate('Deposit not found'),
           life: CONFIG.MESSAGE_LIFE,
         });
         this.router.navigate(['records', 'deposits']);

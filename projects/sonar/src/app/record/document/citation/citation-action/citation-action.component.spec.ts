@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateLoader as BaseTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
-import { CoreTranslateLoader } from '@rero/ng-core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { CitationActionComponent } from './citation-action.component';
 
@@ -16,12 +15,7 @@ describe('CitationActionComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CitationActionComponent],
-      providers: [
-        provideTranslateService({
-          loader: { provide: BaseTranslateLoader, useClass: CoreTranslateLoader },
-        }),
-        { provide: DialogService, useValue: dialogServiceMock },
-      ],
+      providers: [provideCoreTranslateTesting(), { provide: DialogService, useValue: dialogServiceMock }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CitationActionComponent);

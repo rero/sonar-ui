@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Pipe, PipeTransform } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 
 type PartOf = {
   document?: { title?: string };
@@ -16,7 +16,7 @@ type PartOf = {
  */
 @Pipe({ name: 'publication' })
 export class PublicationPipe implements PipeTransform {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /**
    * Transform `partOf` object in text.
@@ -36,15 +36,15 @@ export class PublicationPipe implements PipeTransform {
     }
 
     if (value.numberingVolume) {
-      journal.push(this.translateService.instant('vol.') + ' ' + value.numberingVolume);
+      journal.push(this.transloco.translate('vol.') + ' ' + value.numberingVolume);
     }
 
     if (value.numberingIssue) {
-      journal.push(this.translateService.instant('no.') + ' ' + value.numberingIssue);
+      journal.push(this.transloco.translate('no.') + ' ' + value.numberingIssue);
     }
 
     if (value.numberingPages) {
-      journal.push(this.translateService.instant('p.') + ' ' + value.numberingPages);
+      journal.push(this.transloco.translate('p.') + ' ' + value.numberingPages);
     }
 
     return journal.join(', ');

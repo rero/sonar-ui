@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, inject, input, Signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MenuItem } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Divider } from '@openng/optimus-ui/divider';
 import { Steps } from '@openng/optimus-ui/steps';
+import { CoreLocaleService } from '@rero/ng-core';
 
 @Component({
   selector: 'sonar-deposit-step',
@@ -14,7 +14,8 @@ import { Steps } from '@openng/optimus-ui/steps';
   imports: [Steps, Bind, Divider],
 })
 export class StepComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
+  private localeService = inject(CoreLocaleService);
 
   /** Current max step, no link available for next steps. */
   maxStep = input.required<string>();
@@ -24,15 +25,13 @@ export class StepComponent {
 
   items: Signal<MenuItem[]> = computed(() => this.getItems());
 
-  language = toSignal(this.translateService.onLangChange);
-
   getItems() {
     let disabled = false;
-    // the language has been changed
-    this.language();
+    // Translate again once the translations of a new language are loaded.
+    this.localeService.lang();
     return this.steps().map((item: string): MenuItem => {
       const data = {
-        label: this.translateService.instant(`step_${item}`),
+        label: this.transloco.translate(`step_${item}`),
         routerLink: ['..', item],
         disabled,
       };

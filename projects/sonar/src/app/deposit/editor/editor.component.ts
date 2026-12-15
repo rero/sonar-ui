@@ -4,9 +4,9 @@ import { Component, computed, DestroyRef, effect, inject, input, linkedSignal, s
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { FormlyJsonschema } from '@ngx-formly/core/json-schema';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MenuItem, MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -24,13 +24,13 @@ import { SwisscoveryComponent } from './swisscovery/swisscovery.component';
 @Component({
   selector: 'sonar-deposit-editor',
   templateUrl: './editor.component.html',
-  imports: [FormlyModule, Bind, SplitButton, Button, Dialog, SwisscoveryComponent, TranslatePipe],
+  imports: [FormlyModule, Bind, SplitButton, Button, Dialog, SwisscoveryComponent, TranslocoPipe],
 })
 export class EditorComponent {
   private messageService: MessageService = inject(MessageService);
   private router = inject(Router);
   private formlyJsonschema = inject(FormlyJsonschema);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private appStore = inject(AppStore) as AppStoreType;
   private spinner = inject(NgxSpinnerService);
   private jsonschemaService = inject(JSONSchemaService);
@@ -72,14 +72,14 @@ export class EditorComponent {
   importMenuItems = computed(() => {
     const items: MenuItem[] = [
       {
-        label: this.translateService.instant('Import from swisscovery'),
+        label: this.transloco.translate('Import from swisscovery'),
         icon: 'fa-solid fa-cloud-arrow-down',
         command: () => this.importModalIsVisible.set(true),
       },
     ];
     if (this.store.mainFile()) {
       items.push({
-        label: this.translateService.instant('Analyze uploaded PDF'),
+        label: this.transloco.translate('Analyze uploaded PDF'),
         icon: 'fa-solid fa-file-pdf',
         command: () => this.confirmPdfImport(),
       });
@@ -128,7 +128,7 @@ export class EditorComponent {
         if (result) {
           this.messageService.add({
             severity: 'success',
-            detail: this.translateService.instant('Deposit saved'),
+            detail: this.transloco.translate('Deposit saved'),
             life: CONFIG.MESSAGE_LIFE,
           });
           if (this.currentStep() !== this.steps()[this.steps().length - 1]) {
@@ -140,8 +140,8 @@ export class EditorComponent {
 
   confirmPublish(): void {
     this.confirmationService.confirm({
-      message: this.translateService.instant('Do you really want to publish this document ?'),
-      header: this.translateService.instant('Confirmation'),
+      message: this.transloco.translate('Do you really want to publish this document ?'),
+      header: this.transloco.translate('Confirmation'),
       rejectButtonStyleClass: 'p-button-text',
       closable: false,
       accept: () => {
@@ -163,10 +163,8 @@ export class EditorComponent {
 
   confirmPdfImport(): void {
     this.confirmationService.confirm({
-      message: this.translateService.instant(
-        'Do you really want to extract metadata from PDF and overwrite current data ?',
-      ),
-      header: this.translateService.instant('Confirmation'),
+      message: this.transloco.translate('Do you really want to extract metadata from PDF and overwrite current data ?'),
+      header: this.transloco.translate('Confirmation'),
       closable: false,
       accept: () => {
         this.extractPdfMetadata();
@@ -275,7 +273,7 @@ export class EditorComponent {
                 return true;
               },
               message: (_error: unknown, _field: FormlyFieldConfig) =>
-                this.translateService.instant('The format is not valid for this type of identifier.'),
+                this.transloco.translate('The format is not valid for this type of identifier.'),
             },
           };
         }

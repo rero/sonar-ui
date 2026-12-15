@@ -30,11 +30,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           type="button"
           class="fa fa-clipboard ui:text-muted-color ui:mt-2 ui:bg-transparent ui:border-0 ui:cursor-pointer ui:p-0 ui:w-fit"
           (click)="copy()"
-          [title]="'Copy to the Clipboard' | translate"></button>
+          [title]="'Copy to the Clipboard' | transloco"></button>
       } @else {
-        <span>{{ 'Select a style on the left' | translate }}</span>
+        <span>{{ 'Select a style on the left' | transloco }}</span>
       }
     </div>
   </div>
-  <div class="ui:mt-3 ui:font-bold">{{ 'Be sure to check the citation before using it' | translate }}</div>
+  <div class="ui:mt-3 ui:font-bold">{{ 'Be sure to check the citation before using it' | transloco }}</div>
 }

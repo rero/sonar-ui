@@ -5,80 +5,80 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 @if (record()) {
   <div class="ui:flex ui:flex-col ui:gap-2">
     <h1 class="ui:mb-4">{{ record().metadata.name }}</h1>
-    <sonar-field-description [label]="'Code' | translate" [field]="record().metadata.code" />
+    <sonar-field-description [label]="'Code' | transloco" [field]="record().metadata.code" />
 
-    <sonar-field-description [label]="'Is shared' | translate" [field]="record().metadata.isShared">
+    <sonar-field-description [label]="'Is shared' | transloco" [field]="record().metadata.isShared">
       <ng-template let-isShared pTemplate="template">
         <i class="fa-solid fa-{{ isShared ? 'check' : 'xmark' }}"></i>
       </ng-template>
     </sonar-field-description>
 
-    <sonar-field-description [label]="'Is dedicated' | translate" [field]="record().metadata.isDedicated">
+    <sonar-field-description [label]="'Is dedicated' | transloco" [field]="record().metadata.isDedicated">
       <ng-template let-isDedicated pTemplate="template">
         <i class="fa-solid fa-{{ isDedicated ? 'check' : 'xmark' }}"></i>
       </ng-template>
     </sonar-field-description>
 
     <sonar-field-description
-      [label]="'Server name (without http)' | translate"
+      [label]="'Server name (without http)' | transloco"
       [field]="record().metadata.serverName" />
 
-    <sonar-field-description [label]="'Platform name' | translate" [field]="record().metadata.platformName">
+    <sonar-field-description [label]="'Platform name' | transloco" [field]="record().metadata.platformName">
       <ng-template let-platformName pTemplate="template">
         <span [innerHtml]="platformName | markdown"></span>
       </ng-template>
     </sonar-field-description>
 
     <sonar-field-description
-      [label]="'Ark Name Assigning Authority Number (NAAN)' | translate"
+      [label]="'Ark Name Assigning Authority Number (NAAN)' | transloco"
       [field]="record().metadata.arkNAAN" />
 
-    <sonar-field-description [label]="'Allowed IP addresses' | translate" [field]="record().metadata.allowedIps">
+    <sonar-field-description [label]="'Allowed IP addresses' | transloco" [field]="record().metadata.allowedIps">
       <ng-template let-allowedIps pTemplate="template">
         <span [innerHtml]="allowedIps | nl2br"></span>
       </ng-template>
     </sonar-field-description>
 
-    <sonar-field-description [label]="'Description' | translate" [field]="record().metadata.description">
+    <sonar-field-description [label]="'Description' | transloco" [field]="record().metadata.description">
       <ng-template let-description pTemplate="template">
-        <span class="ui:font-bold">{{ 'lang_' + description.language | translate | ucfirst }}</span>
+        <span class="ui:font-bold">{{ 'lang_' + description.language | transloco | ucfirst }}</span>
         <span [innerHtml]="description.value | markdown"></span>
       </ng-template>
     </sonar-field-description>
 
-    <sonar-field-description [label]="'Footer' | translate" [field]="record().metadata.footer">
+    <sonar-field-description [label]="'Footer' | transloco" [field]="record().metadata.footer">
       <ng-template let-footer pTemplate="template">
-        <span class="ui:font-bold">{{ 'lang_' + footer.language | translate | ucfirst }}</span>
+        <span class="ui:font-bold">{{ 'lang_' + footer.language | transloco | ucfirst }}</span>
         <span [innerHtml]="footer.value | markdown"></span>
       </ng-template>
     </sonar-field-description>
 
     @for (i of [1, 2, 3]; track i) {
       <sonar-field-description
-        [label]="'Document custom field ' + i | translate"
+        [label]="'Document custom field ' + i | transloco"
         [field]="record().metadata['documentsCustomField' + i]">
         <ng-template let-customField pTemplate="template">
           @if (customField.label) {
-            {{ 'Label' | translate }}: {{ customField.label | languageValue | async }}
+            {{ 'Label' | transloco }}: {{ customField.label | languageValue | async }}
             <br />
           }
           <i class="fa-solid fa-{{ customField.includeInFacets ? 'check' : 'xmark' }}"></i>
-          {{ 'Include in facets' | translate }}
+          {{ 'Include in facets' | transloco }}
         </ng-template>
       </sonar-field-description>
     }
 
     <sonar-field-description
-      [label]="'Visible facets in the public interface for documents' | translate"
+      [label]="'Visible facets in the public interface for documents' | transloco"
       [field]="record().metadata.publicDocumentFacets">
       <ng-template let-publicDocumentFacet pTemplate="template">
         <i class="fa-solid fa-check" aria-hidden="true"></i>
-        {{ publicDocumentFacet | translate | ucfirst }}
+        {{ publicDocumentFacet | transloco | ucfirst }}
       </ng-template>
     </sonar-field-description>
 
     @if (subdivisions()?.length) {
-      <sonar-field-description [label]="'Subdivisions' | translate" [field]="subdivisions()">
+      <sonar-field-description [label]="'Subdivisions' | transloco" [field]="subdivisions()">
         <ng-template let-subdivision pTemplate="template">
           {{ subdivision.metadata.name | languageValue | async }}
         </ng-template>
@@ -86,7 +86,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     }
 
     @if (collections()?.length) {
-      <sonar-field-description [label]="'Collections' | translate" [field]="collections()">
+      <sonar-field-description [label]="'Collections' | transloco" [field]="collections()">
         <ng-template let-collection pTemplate="template">
           <a [routerLink]="['/', 'records', 'collections', 'detail', collection.id]">
             {{ collection.metadata.name | languageValue | async }}

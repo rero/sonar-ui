@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, inject, input } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ButtonDirective } from '@openng/optimus-ui/button';
 import { Panel } from '@openng/optimus-ui/panel';
 import { ApiService } from '@rero/ng-core';
@@ -10,7 +10,7 @@ import { AppStore } from '../../../store/app.store';
 
 @Component({
   selector: 'sonar-document-actions',
-  imports: [ButtonDirective, TranslatePipe, Panel],
+  imports: [ButtonDirective, TranslocoPipe, Panel],
   templateUrl: './document-actions.component.html',
 })
 export class DocumentActionsComponent {

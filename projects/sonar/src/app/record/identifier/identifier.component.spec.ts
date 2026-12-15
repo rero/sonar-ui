@@ -2,9 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateLoader as BaseTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { TagModule } from '@openng/optimus-ui/tag';
-import { CoreConfigService, CoreTranslateLoader } from '@rero/ng-core';
+import { CoreConfigService, provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { AppConfigService } from '../../app-config.service';
 import { IdentifierComponent } from './identifier.component';
@@ -27,12 +26,7 @@ describe('IdentifierComponent', () => {
     await TestBed.configureTestingModule({
       imports: [TagModule, IdentifierComponent],
       providers: [
-        provideTranslateService({
-          loader: {
-            provide: BaseTranslateLoader,
-            useClass: CoreTranslateLoader,
-          },
-        }),
+        provideCoreTranslateTesting(),
         { provide: CoreConfigService, useClass: AppConfigService },
         { provide: AppConfigService, useValue: appConfigServiceSpy },
         provideHttpClient(withInterceptorsFromDi()),

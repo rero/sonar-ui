@@ -5,18 +5,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <div class="ui:flex ui:justify-end ui:items-center ui:flex-wrap ui:gap-2">
   @if (currentStep() === 'metadata') {
-    <p-splitButton [label]="'Import metadata' | translate" [model]="importMenuItems()" appendTo="body" />
+    <p-splitButton [label]="'Import metadata' | transloco" [model]="importMenuItems()" appendTo="body" />
   }
   @if (currentStep() === 'diffusion') {
-    <p-button (onClick)="save()" icon="fa-solid fa-floppy-disk" [label]="'Save' | translate" iconPos="left" />
+    <p-button (onClick)="save()" icon="fa-solid fa-floppy-disk" [label]="'Save' | transloco" iconPos="left" />
   } @else {
-    <p-button (onClick)="save()" icon="fa-solid fa-chevron-right" [label]="'Continue' | translate" iconPos="right" />
+    <p-button (onClick)="save()" icon="fa-solid fa-chevron-right" [label]="'Continue' | transloco" iconPos="right" />
   }
   @if (canSubmit()) {
     <p-button
       (onClick)="confirmPublish()"
       icon="fa-solid fa-paper-plane"
-      [label]="isAdminUser() ? ('Publish' | translate) : ('Submit' | translate)"
+      [label]="isAdminUser() ? ('Publish' | transloco) : ('Submit' | transloco)"
       iconPos="right" />
   }
 </div>
@@ -24,7 +24,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <formly-form [form]="form()" [model]="model()" [fields]="fields()" [class]="'step-' + currentStep()" />
 
 <p-dialog
-  [header]="'Import from swisscovery' | translate"
+  [header]="'Import from swisscovery' | transloco"
   [modal]="true"
   [(visible)]="importModalIsVisible"
   class="ui:w-[40lvw]">

@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <div class="ui:bg-primary-600">
         <div class="container ui:py-4 ui:px-8 ui:mb-2 ui:text-lg">
           <a class="ui:text-white ui:no-underline" routerLink="">
-            SONAR <span class="ui:text-orange-400">{{ 'administration' | translate }}</span>
+            SONAR <span class="ui:text-orange-400">{{ 'administration' | transloco }}</span>
           </a>
         </div>
       </div>
@@ -30,12 +30,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <div class="ui:flex ui:gap-2">
                 <div>
                   <a href="/help/"
-                    ><i class="fa-solid fa-circle-question ui:mr-1"></i><span>{{ 'Help' | translate }}</span></a
+                    ><i class="fa-solid fa-circle-question ui:mr-1"></i><span>{{ 'Help' | transloco }}</span></a
                   >
                 </div>
                 <div>
                   <a href="https://sonar.ch" target="_blank"
-                    ><i class="fa-solid fa-at ui:mr-1"></i><span>{{ 'Project and contact' | translate }}</span></a
+                    ><i class="fa-solid fa-at ui:mr-1"></i><span>{{ 'Project and contact' | transloco }}</span></a
                   >
                 </div>
               </div>
@@ -48,7 +48,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   } @else {
     <div class="container ui:px-8 ui:mb-2">
       <p-message class="ui:w-full" severity="error">
-        {{ 'An error occurred, application cannot be loaded.' | translate }}
+        {{ 'An error occurred, application cannot be loaded.' | transloco }}
       </p-message>
     </div>
   }

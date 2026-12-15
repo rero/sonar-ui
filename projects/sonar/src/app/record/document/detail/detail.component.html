@@ -16,7 +16,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <!-- DOCUMENT TYPE -->
         @if (recordData().documentType) {
           <span class="ui:text-lg">
-            {{ 'document_type_' + recordData().documentType | translate }}
+            {{ 'document_type_' + recordData().documentType | transloco }}
           </span>
         }
 
@@ -30,8 +30,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               [class]="'text-' + (recordData().masked === 'masked_for_all' ? 'danger' : 'warning')"
               [pTooltip]="
                 recordData().masked === 'masked_for_all'
-                  ? ('Masked for all' | translate)
-                  : ('Masked for external IP addresses' | translate)
+                  ? ('Masked for all' | transloco)
+                  : ('Masked for external IP addresses' | transloco)
               "></i>
           }
           <span katex [innerHTML]="recordData().title[0].mainTitle | languageValue | async | nl2br"></span>
@@ -108,7 +108,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         @if (recordData().partOf && $any(recordData().partOf).length > 0) {
           <div class="ui:flex ui:gap-2">
             <strong>
-              {{ (recordData().documentType !== 'coar:c_816b' ? 'Published in' : 'Submitted to') | translate }}:
+              {{ (recordData().documentType !== 'coar:c_816b' ? 'Published in' : 'Submitted to') | transloco }}:
             </strong>
             <ul class="ui:list-none">
               @for (partOf of $any(recordData().partOf); track $index) {
@@ -158,7 +158,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
         <!-- ---------------------- ADDITIONAL INFOS / FIELDS ---------------------- -->
         <!-- PROJECTS -->
-        <sonar-field-description [label]="'Research project' | translate" [field]="recordData().projects">
+        <sonar-field-description [label]="'Research project' | transloco" [field]="recordData().projects">
           <ng-template let-project pTemplate="template">
             <a [routerLink]="['/', 'records', 'projects', 'detail', project.pid]">
               {{ project.name }}
@@ -168,7 +168,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </sonar-field-description>
 
         <!-- COLLECTIONS -->
-        <sonar-field-description [label]="'Collections' | translate" [field]="recordData().collections">
+        <sonar-field-description [label]="'Collections' | transloco" [field]="recordData().collections">
           <ng-template let-collection pTemplate="template">
             <a [routerLink]="['/', 'records', 'collections', 'detail', collection.pid]">
               {{ collection.name | languageValue | async }}
@@ -179,12 +179,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <!-- CUSTOM FIELDS -->
         @for (i of [1, 2, 3]; track i) {
           <sonar-field-description
-            [label]="'Custom field ' + i | translate"
+            [label]="'Custom field ' + i | transloco"
             [field]="$any(recordData()['customField' + i])?.join(', ')" />
         }
 
         <!-- LANGUAGE -->
-        <sonar-field-description [label]="'Language' | translate" [field]="recordData().language">
+        <sonar-field-description [label]="'Language' | transloco" [field]="recordData().language">
           <ng-template let-language pTemplate="template">
             {{ language.value | translateLanguage }}
           </ng-template>
@@ -197,10 +197,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           [additionalInfosFields]="true" />
 
         <!-- CONTENT NOTE -->
-        <sonar-field-description [label]="'Content' | translate" [field]="recordData().contentNote" />
+        <sonar-field-description [label]="'Content' | transloco" [field]="recordData().contentNote" />
 
         <!-- CLASSIFICATION -->
-        <sonar-field-description [label]="'Classification' | translate" [field]="recordData().classification">
+        <sonar-field-description [label]="'Classification' | transloco" [field]="recordData().classification">
           <ng-template let-classification pTemplate="template">
             <a
               [routerLink]="['/', 'records', 'documents']"
@@ -208,7 +208,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 q: 'classification.classificationPortion:' + '&quot;' + classification.classificationPortion + '&quot;',
               }">
               @if (classification.type === 'bf:ClassificationUdc') {
-                {{ 'classification_' + classification.classificationPortion | translate }}
+                {{ 'classification_' + classification.classificationPortion | transloco }}
               } @else {
                 {{ classification.classificationPortion }}
               }
@@ -217,7 +217,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </sonar-field-description>
 
         <!-- OTHER EDITION -->
-        <sonar-field-description [label]="'Other electronic version' | translate" [field]="recordData().otherEdition">
+        <sonar-field-description [label]="'Other electronic version' | transloco" [field]="recordData().otherEdition">
           <ng-template let-otherEdition pTemplate="template">
             <a [href]="otherEdition.document.electronicLocator" target="_blank">
               {{ otherEdition.publicNote }}
@@ -227,7 +227,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </sonar-field-description>
 
         <!-- RELATED TO -->
-        <sonar-field-description [label]="'Related to' | translate" [field]="recordData().relatedTo">
+        <sonar-field-description [label]="'Related to' | transloco" [field]="recordData().relatedTo">
           <ng-template let-relatedTo pTemplate="template">
             <a [href]="relatedTo.document.electronicLocator" target="_blank">
               {{ relatedTo.publicNote }}
@@ -237,7 +237,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </sonar-field-description>
 
         <!-- SERIES -->
-        <sonar-field-description [label]="'Series statement' | translate" [field]="recordData().series">
+        <sonar-field-description [label]="'Series statement' | transloco" [field]="recordData().series">
           <ng-template let-serie pTemplate="template">
             {{ serie.name }}
             @if (serie.number) {
@@ -248,21 +248,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
         <!-- OTHER MATERIAL CHARACTERISTICS -->
         <sonar-field-description
-          [label]="'Other material characteristics' | translate"
+          [label]="'Other material characteristics' | transloco"
           [field]="recordData().otherMaterialCharacteristics" />
 
         <!-- ADDITIONAL MATERIALS -->
         <sonar-field-description
-          [label]="'Accompanying material' | translate"
+          [label]="'Accompanying material' | transloco"
           [field]="recordData().additionalMaterials" />
 
         <!-- LICENSE -->
-        <sonar-field-description [label]="'License' | translate" [field]="recordData().usageAndAccessPolicy">
+        <sonar-field-description [label]="'License' | transloco" [field]="recordData().usageAndAccessPolicy">
           <ng-template let-usageAndAccessPolicy pTemplate="template">
             @let licenseLogo = usageAndAccessPolicy.license | license;
             <div class="ui:flex ui:flex-col">
               <div class="ui:flex ui:gap-2">
-                {{ usageAndAccessPolicy.license | translate }}
+                {{ usageAndAccessPolicy.license | transloco }}
                 @if (licenseLogo) {
                   <a [href]="licenseLogo.link" target="_blank">
                     <img
@@ -283,17 +283,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </sonar-field-description>
 
         <!-- OA STATUS -->
-        <sonar-field-description [label]="'Open Access status' | translate" [field]="recordData().oa_status" />
+        <sonar-field-description [label]="'Open Access status' | transloco" [field]="recordData().oa_status" />
 
         <!-- IDENTIFIED BY -->
-        <sonar-field-description [label]="'Identifiers' | translate" [field]="recordData().identifiedBy">
+        <sonar-field-description [label]="'Identifiers' | transloco" [field]="recordData().identifiedBy">
           <ng-template let-identifier pTemplate="template">
             <sonar-record-identifier type="identifiedBy" [data]="identifier" />
           </ng-template>
         </sonar-field-description>
 
         <!-- PERMALINK -->
-        <sonar-field-description [label]="'Permalink' | translate" [field]="recordData().permalink">
+        <sonar-field-description [label]="'Permalink' | transloco" [field]="recordData().permalink">
           <ng-template let-permalink pTemplate="template">
             <a [href]="permalink">{{ permalink }}</a>
           </ng-template>
@@ -307,14 +307,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <p-tablist>
       @if (canUpdate().can) {
         <p-tab value="edit">
-          {{ 'Edit Files' | translate }}
+          {{ 'Edit Files' | transloco }}
         </p-tab>
       }
       <p-tab value="stats">
-        {{ 'Statistics' | translate }}
+        {{ 'Statistics' | transloco }}
       </p-tab>
       <p-tab value="others" [disabled]="filesCount() > 1 ? false : true">
-        {{ 'Other files' | translate }}
+        {{ 'Other files' | transloco }}
       </p-tab>
     </p-tablist>
     <p-tabpanels>
@@ -349,7 +349,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       [style]="{ width: '50vw' }"
       class="ui:transform-none">
       <ng-template #header>
-        <h4>{{ previewFile()?.label ? previewFile().label : ('Preview' | translate) }}</h4>
+        <h4>{{ previewFile()?.label ? previewFile().label : ('Preview' | transloco) }}</h4>
       </ng-template>
       <iframe
         id="preview-iframe"

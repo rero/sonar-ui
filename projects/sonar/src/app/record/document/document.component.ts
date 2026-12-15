@@ -1,14 +1,13 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { AsyncPipe, KeyValuePipe, SlicePipe } from '@angular/common';
-import { Component, computed, effect, inject, input, OnDestroy, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
-import { DetailUrl, Nl2brPipe, ReadMoreComponent, RecordData } from '@rero/ng-core';
+import { CoreLocaleService, DetailUrl, Nl2brPipe, ReadMoreComponent, RecordData } from '@rero/ng-core';
 import { KatexDirective } from '@rero/ng-core/katex';
-import { Subscription } from 'rxjs';
 
 import { AppConfigService } from '../../app-config.service';
 import { ContributorsPipe } from '../../pipe/contributors.pipe';
@@ -33,16 +32,16 @@ const SORT_CONTRIBUTOR_PRIORITY = ['cre', 'ctb', 'dgs', 'edt', 'prt'];
     AsyncPipe,
     SlicePipe,
     KeyValuePipe,
-    TranslatePipe,
+    TranslocoPipe,
     Nl2brPipe,
     LanguageValuePipe,
     PublicationPipe,
     ContributorsPipe,
   ],
 })
-export class DocumentComponent implements OnDestroy {
+export class DocumentComponent {
   private configService: AppConfigService = inject(AppConfigService);
-  private translateService: TranslateService = inject(TranslateService);
+  private localeService = inject(CoreLocaleService);
 
   record = input.required<RecordData>();
   type = input.required<string>();
@@ -79,18 +78,9 @@ export class DocumentComponent implements OnDestroy {
 
   contributorsLength = computed(() => (this.showMore() ? 5 : this.sortedContributions().length));
 
-  private subscription: Subscription = new Subscription();
-
   constructor() {
-    effect(() => {
-      this.record();
-      this._updateAbstract();
-    });
-    this.subscription.add(this.translateService.onLangChange.subscribe(() => this._updateAbstract()));
-  }
-
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
+    // Runs again when the record or the language changes.
+    effect(() => this._updateAbstract());
   }
 
   showMoreContributors(event: MouseEvent): void {
@@ -104,7 +94,7 @@ export class DocumentComponent implements OnDestroy {
       return;
     }
     const currentBibCode = this.configService.languagesMap.find(
-      (item) => item.code === this.translateService.getCurrentLang(),
+      (item) => item.code === this.localeService.lang(),
     )?.bibCode;
     const abstract = abstracts.find((item) => item['language'] === currentBibCode);
     this.abstract.set(abstract ? (abstract['value'] as string) : (abstracts[0]['value'] as string));

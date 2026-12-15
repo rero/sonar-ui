@@ -4,9 +4,8 @@ import { Clipboard } from '@angular/cdk/clipboard';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateLoader as BaseTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { DynamicDialogConfig } from '@openng/optimus-ui/dynamicdialog';
-import { ApiService, CoreTranslateLoader } from '@rero/ng-core';
+import { ApiService, provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { CitationComponent } from './citation.component';
 
@@ -34,9 +33,7 @@ describe('CitationComponent', () => {
     await TestBed.configureTestingModule({
       imports: [CitationComponent],
       providers: [
-        provideTranslateService({
-          loader: { provide: BaseTranslateLoader, useClass: CoreTranslateLoader },
-        }),
+        provideCoreTranslateTesting(),
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),
         { provide: ApiService, useValue: apiServiceMock },

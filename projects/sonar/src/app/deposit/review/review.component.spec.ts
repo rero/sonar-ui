@@ -5,9 +5,8 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
-import { TranslateLoader as BaseTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
-import { CoreConfigService, CoreTranslateLoader } from '@rero/ng-core';
+import { CoreConfigService, provideCoreTranslateTesting } from '@rero/ng-core';
 import { EMPTY } from 'rxjs';
 
 import { AppConfigService } from '../../app-config.service';
@@ -34,9 +33,7 @@ describe('ReviewComponent', () => {
     await TestBed.configureTestingModule({
       imports: [RouterModule.forRoot([]), ReviewComponent],
       providers: [
-        provideTranslateService({
-          loader: { provide: BaseTranslateLoader, useClass: CoreTranslateLoader },
-        }),
+        provideCoreTranslateTesting(),
         { provide: CoreConfigService, useClass: AppConfigService },
         ConfirmationService,
         MessageService,

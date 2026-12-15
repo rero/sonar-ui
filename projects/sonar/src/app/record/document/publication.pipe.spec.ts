@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { TestBed } from '@angular/core/testing';
-import { TranslateLoader as BaseTranslateLoader, provideTranslateService } from '@ngx-translate/core';
-import { CoreTranslateLoader } from '@rero/ng-core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { PublicationPipe } from './publication.pipe';
 
@@ -11,12 +10,7 @@ let pipe: PublicationPipe;
 describe('PublicationPipe', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [
-        provideTranslateService({
-          loader: { provide: BaseTranslateLoader, useClass: CoreTranslateLoader },
-        }),
-        PublicationPipe,
-      ],
+      providers: [provideCoreTranslateTesting(), PublicationPipe],
     });
 
     pipe = TestBed.inject(PublicationPipe);

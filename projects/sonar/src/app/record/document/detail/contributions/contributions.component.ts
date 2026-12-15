@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { SlicePipe } from '@angular/common';
 import { Component, computed, input, signal } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 import { ContributorsPipe } from '../../../../pipe/contributors.pipe';
 import { IContribution } from '../../contribution.interface';
@@ -11,7 +11,7 @@ import { ContributionComponent } from '../../contribution/contribution.component
 @Component({
   selector: 'sonar-contributions',
   templateUrl: './contributions.component.html',
-  imports: [ContributionComponent, SlicePipe, TranslatePipe, ContributorsPipe],
+  imports: [ContributionComponent, SlicePipe, TranslocoPipe, ContributorsPipe],
 })
 export class ContributionsComponent {
   contributions = input.required<IContribution[]>();

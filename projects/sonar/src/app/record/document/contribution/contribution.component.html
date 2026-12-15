@@ -13,7 +13,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   >{{ contributor().agent.preferred_name }}</a
 >
 @if (contributor().agent.type === 'bf:Person' && contributor().role && contributor().role[0] !== 'cre') {
-  <span class="ui:mr-1">({{ 'contribution_role_' + contributor().role[0] | translate }})</span>
+  <span class="ui:mr-1">({{ 'contribution_role_' + contributor().role[0] | transloco }})</span>
 }
 
 @if (contributor().agent.type === 'bf:Meeting' && meetingInfo()) {

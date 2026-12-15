@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateLoader as BaseTranslateLoader, provideTranslateService } from '@ngx-translate/core';
-import { ApiService, CoreTranslateLoader } from '@rero/ng-core';
+import { ApiService, provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { AppStore } from '../../../store/app.store';
 import { DocumentActionsComponent } from './document-actions.component';
@@ -34,9 +33,7 @@ describe('DocumentActionsComponent', () => {
     await TestBed.configureTestingModule({
       imports: [DocumentActionsComponent],
       providers: [
-        provideTranslateService({
-          loader: { provide: BaseTranslateLoader, useClass: CoreTranslateLoader },
-        }),
+        provideCoreTranslateTesting(),
         { provide: ApiService, useValue: apiServiceMock },
         { provide: AppStore, useValue: appStoreMock },
       ],

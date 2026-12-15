@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { IFilter, RecordService } from '@rero/ng-core';
 import { cloneDeep } from 'lodash-es';
 import { of } from 'rxjs';
@@ -24,16 +24,15 @@ describe('BucketNameService', () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const recordServiceSpy = { getRecord: vi.fn() } as any;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const translateServiceSpy = { stream: vi.fn(), currentLang: 'fr', getCurrentLang: vi.fn() } as any;
-  translateServiceSpy.stream.mockReturnValue(of('default value'));
-  translateServiceSpy.getCurrentLang.mockImplementation(() => translateServiceSpy.currentLang);
+  const translateServiceSpy = { selectTranslate: vi.fn(), currentLang: 'fr', getActiveLang: vi.fn() } as any;
+  translateServiceSpy.selectTranslate.mockReturnValue(of('default value'));
+  translateServiceSpy.getActiveLang.mockImplementation(() => translateServiceSpy.currentLang);
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
         { provide: RecordService, useValue: recordServiceSpy },
-        { provide: TranslateService, useValue: translateServiceSpy },
+        { provide: TranslocoService, useValue: translateServiceSpy },
       ],
     });
     service = TestBed.inject(BucketNameService);
@@ -50,20 +49,20 @@ describe('BucketNameService', () => {
   });
 
   it('should translate the values with the prefix of their aggregation', () => {
-    translateServiceSpy.stream.mockClear();
+    translateServiceSpy.selectTranslate.mockClear();
     service.transform({ key: 'eng', doc_count: 0, aggregationKey: 'language' }).subscribe();
-    expect(translateServiceSpy.stream).toHaveBeenCalledWith('lang_eng');
+    expect(translateServiceSpy.selectTranslate).toHaveBeenCalledWith('lang_eng');
     service.transform({ key: 'coar:c_12cc', doc_count: 0, aggregationKey: 'document_type' }).subscribe();
-    expect(translateServiceSpy.stream).toHaveBeenCalledWith('document_type_coar:c_12cc');
+    expect(translateServiceSpy.selectTranslate).toHaveBeenCalledWith('document_type_coar:c_12cc');
     service.transform({ key: 'validated', doc_count: 0, aggregationKey: 'status' }).subscribe();
-    expect(translateServiceSpy.stream).toHaveBeenCalledWith('deposit_status_validated');
+    expect(translateServiceSpy.selectTranslate).toHaveBeenCalledWith('deposit_status_validated');
   });
 
   it('should name a selected filter, which carries no document count', () => {
-    translateServiceSpy.stream.mockClear();
+    translateServiceSpy.selectTranslate.mockClear();
     const filter: IFilter = { key: 'eng', aggregationKey: 'language' };
     service.transform(filter).subscribe();
-    expect(translateServiceSpy.stream).toHaveBeenCalledWith('lang_eng');
+    expect(translateServiceSpy.selectTranslate).toHaveBeenCalledWith('lang_eng');
   });
 
   it('should return the label value, if translations are not available.', () => {
