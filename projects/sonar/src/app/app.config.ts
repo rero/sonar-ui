@@ -6,7 +6,7 @@ import { ApplicationConfig, inject, provideAppInitializer, provideZonelessChange
 import { provideRouter } from '@angular/router';
 import { provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { provideOptimus } from '@openng/optimus-ui/config';
-import { CoreConfigService, NgCoreTranslateService, provideCore } from '@rero/ng-core';
+import { CoreConfigService, NgCoreTranslateService, provideCore, withDialogs, withPageTitle } from '@rero/ng-core';
 
 import { AppConfigService } from './app-config.service';
 import { AppTranslateLoader } from './app-translate-loader';
@@ -19,7 +19,7 @@ import { AppStore } from './store/app.store';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
-    provideCore(),
+    provideCore(withDialogs(), withPageTitle()),
     provideRouter(routes),
     provideTranslateService({
       loader: provideTranslateLoader(AppTranslateLoader),
