@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 /**
  * Dashboard page
@@ -9,6 +9,6 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'sonar-dashboard',
   templateUrl: './dashboard.component.html',
-  imports: [TranslatePipe],
+  imports: [TranslocoPipe],
 })
 export class DashboardComponent {}

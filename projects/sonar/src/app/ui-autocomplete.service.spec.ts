@@ -3,8 +3,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
-import { CoreConfigService } from '@rero/ng-core';
+import { CoreConfigService, provideCoreTranslateTesting } from '@rero/ng-core';
 import type { IQueryOptions } from '@rero/ng-core/editor';
 
 import { AppConfigService } from './app-config.service';
@@ -32,7 +31,7 @@ describe('UIAutocompleteService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: CoreConfigService, useClass: AppConfigService },

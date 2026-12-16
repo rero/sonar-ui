@@ -10,7 +10,7 @@
 - TypeScript 6 with `strict: false` (`strictTemplates` and
   `strictInjectionParameters` are on); do not enable `strict` as a side effect
 - Vitest through Analog (`@analogjs/vitest-angular`) with jsdom
-- Optimus UI (components and theme), ngx-translate 18, Formly 11
+- Optimus UI (components and theme), Transloco 8, Formly 11
 - `@rero/ng-core` 22, with its `@rero/ng-core/editor` and
   `@rero/ng-core/katex` secondary entry points
 - Node 24 (matches `.github/workflows/`)

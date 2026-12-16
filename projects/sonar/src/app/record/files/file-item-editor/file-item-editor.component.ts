@@ -3,9 +3,9 @@
 
 import { Component, inject, signal } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyFormOptions, FormlyModule } from '@ngx-formly/core';
 import { FormlyJsonschema } from '@ngx-formly/core/json-schema';
-import { TranslatePipe } from '@ngx-translate/core';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DynamicDialogConfig, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
@@ -14,7 +14,7 @@ import { JSONSchemaService, processJsonSchema, resolve$ref } from '@rero/ng-core
 @Component({
   selector: 'sonar-file-item-editor',
   templateUrl: './file-item-editor.component.html',
-  imports: [FormlyModule, Bind, Button, TranslatePipe],
+  imports: [FormlyModule, Bind, Button, TranslocoPipe],
 })
 export class FileItemEditorComponent {
   private readonly formlyJSONSchema = inject(FormlyJsonschema);

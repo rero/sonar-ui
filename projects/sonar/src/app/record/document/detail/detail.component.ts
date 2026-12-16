@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { AsyncPipe, KeyValuePipe } from '@angular/common';
-import { Component, computed, effect, inject, input, OnDestroy, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { PrimeTemplate } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Dialog } from '@openng/optimus-ui/dialog';
@@ -14,9 +14,16 @@ import { ScrollPanel } from '@openng/optimus-ui/scrollpanel';
 import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@openng/optimus-ui/tabs';
 import { Tag } from '@openng/optimus-ui/tag';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
-import { Nl2brPipe, RecordData, RecordService, RecordType, TranslateLanguagePipe } from '@rero/ng-core';
+import {
+  CoreLocaleService,
+  Nl2brPipe,
+  RecordData,
+  RecordService,
+  RecordType,
+  TranslateLanguagePipe,
+} from '@rero/ng-core';
 import { KatexDirective } from '@rero/ng-core/katex';
-import { of, Subscription, switchMap, tap } from 'rxjs';
+import { of, switchMap, tap } from 'rxjs';
 
 import { AppConfigService } from '../../../app-config.service';
 import { FieldDescriptionComponent } from '../../../core/field-description/field-description.component';
@@ -59,7 +66,7 @@ import { ContributionsComponent } from './contributions/contributions.component'
     Dialog,
     AsyncPipe,
     KeyValuePipe,
-    TranslatePipe,
+    TranslocoPipe,
     Nl2brPipe,
     TranslateLanguagePipe,
     JoinPipe,
@@ -69,9 +76,10 @@ import { ContributionsComponent } from './contributions/contributions.component'
     DocumentActionsComponent,
   ],
 })
-export class DetailComponent implements OnDestroy {
+export class DetailComponent {
   private configService: AppConfigService = inject(AppConfigService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
+  private localeService = inject(CoreLocaleService);
   private sanitizer: DomSanitizer = inject(DomSanitizer);
   private recordService = inject(RecordService);
   private route = inject(ActivatedRoute);
@@ -129,9 +137,6 @@ export class DetailComponent implements OnDestroy {
 
   initialTab = computed(() => (this.canUpdate().can ? 'edit' : 'stats'));
 
-  // Subscription to observables, used to unsubscribe to all at the same time.
-  private subscription: Subscription = new Subscription();
-
   constructor() {
     effect(() => {
       const record = this.record();
@@ -142,11 +147,11 @@ export class DetailComponent implements OnDestroy {
         }
       }
     });
-    this.subscription.add(this.translateService.onLangChange.subscribe(() => this.sortAbstracts()));
-  }
-
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
+    // Put the abstracts of the new language first.
+    effect(() => {
+      this.localeService.lang();
+      untracked(() => this.sortAbstracts());
+    });
   }
 
   private onRecordChange(record: RecordData): void {
@@ -211,7 +216,7 @@ export class DetailComponent implements OnDestroy {
       return item.agent.preferred_name;
     });
 
-    return `(${this.translateService.instant('supported by {{ organisations }}', { organisations: text.join(', ') })})`;
+    return `(${this.transloco.translate('supported by {{ organisations }}', { organisations: text.join(', ') })})`;
   }
 
   /**
@@ -253,9 +258,7 @@ export class DetailComponent implements OnDestroy {
       }
     });
 
-    const firstLanguage = this.configService.languagesMap.find(
-      (item) => item.code === this.translateService.getCurrentLang(),
-    );
+    const firstLanguage = this.configService.languagesMap.find((item) => item.code === this.localeService.lang());
     const languagesPriorities = [firstLanguage, ...this.configService.languagesMap];
 
     rec['abstracts'] = abstractsLanguage

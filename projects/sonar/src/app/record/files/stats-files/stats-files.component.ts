@@ -3,7 +3,7 @@
 
 import { HttpClient } from '@angular/common/http';
 import { Component, effect, inject, input, signal } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Divider } from '@openng/optimus-ui/divider';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
@@ -19,7 +19,7 @@ type StatisticsData = {
 @Component({
   selector: 'sonar-stats-files',
   templateUrl: './stats-files.component.html',
-  imports: [TranslatePipe, Bind, Divider, Tooltip],
+  imports: [TranslocoPipe, Bind, Divider, Tooltip],
 })
 export class StatsFilesComponent {
   private readonly httpClient = inject(HttpClient);

@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   @if (files()?.length > 0) {
     <div class="ui:flex ui:flex-col ui:gap-2">
       <p-inputgroup>
-        <input id="filter" type="text" pInputText [placeholder]="'filter' | translate" [(ngModel)]="filterText" />
+        <input id="filter" type="text" pInputText [placeholder]="'filter' | transloco" [(ngModel)]="filterText" />
         <p-inputgroup-addon>
           <i class="fa-solid fa-filter"></i>
         </p-inputgroup-addon>
@@ -77,7 +77,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       [style]="{ width: '50vw' }"
       class="ui:transform-none">
       <ng-template #header>
-        <h4>{{ previewFile()?.label ?? ('Preview' | translate) }}</h4>
+        <h4>{{ previewFile()?.label ?? ('Preview' | transloco) }}</h4>
       </ng-template>
       <iframe
         id="preview-iframe"

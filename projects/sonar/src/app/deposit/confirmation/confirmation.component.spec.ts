@@ -4,9 +4,8 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
-import { TranslateLoader as BaseTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
-import { CoreConfigService, CoreTranslateLoader } from '@rero/ng-core';
+import { CoreConfigService, provideCoreTranslateTesting } from '@rero/ng-core';
 import { depositTestingService } from 'projects/sonar/tests/utils';
 
 import { AppConfigService } from '../../app-config.service';
@@ -22,12 +21,7 @@ describe('ConfirmationComponent', () => {
     await TestBed.configureTestingModule({
       imports: [RouterModule.forRoot([]), ConfirmationComponent, JoinPipe],
       providers: [
-        provideTranslateService({
-          loader: {
-            provide: BaseTranslateLoader,
-            useClass: CoreTranslateLoader,
-          },
-        }),
+        provideCoreTranslateTesting(),
         { provide: CoreConfigService, useClass: AppConfigService },
         MessageService,
         ConfirmationService,

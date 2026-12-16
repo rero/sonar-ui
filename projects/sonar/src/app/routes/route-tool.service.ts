@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Injectable, Injector } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
-import { ActionStatus, ApiService, type RecordData } from '@rero/ng-core';
+import { TranslocoService } from '@jsverse/transloco';
+import { _, ActionStatus, ApiService, type RecordData } from '@rero/ng-core';
 import { Observable, of } from 'rxjs';
 
 import { AppStore } from '../store/app.store';
@@ -12,8 +12,8 @@ import { AppStore } from '../store/app.store';
 export class RouteToolService {
   injector: Injector = inject(Injector);
 
-  get translateService(): TranslateService {
-    return this.injector.get(TranslateService);
+  get transloco(): TranslocoService {
+    return this.injector.get(TranslocoService);
   }
 
   get apiService(): ApiService {
@@ -40,10 +40,10 @@ export class RouteToolService {
     if (record) {
       const meta = record.metadata as Record<string, Record<string, boolean>> | undefined;
       const can = meta?.['permissions']?.[action] ?? false;
-      return of({ can, message: can ? '' : this.translateService.instant('You cannot delete this record.') });
+      return of({ can, message: can ? '' : this.transloco.translate(_('You cannot delete this record.')) });
     }
     const permissions = this.appStore.permissions();
     const can = permissions?.[resource]?.[action] ?? false;
-    return of({ can, message: can ? '' : this.translateService.instant('You cannot delete this record.') });
+    return of({ can, message: can ? '' : this.transloco.translate(_('You cannot delete this record.')) });
   }
 }

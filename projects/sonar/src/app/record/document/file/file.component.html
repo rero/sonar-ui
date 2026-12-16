@@ -41,7 +41,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     }
     @if (file()?.restriction?.restricted && file()?.restriction?.date) {
       <div class="ui:mt-2">
-        <p-tag severity="secondary"> {{ 'Public access from' | translate }}<br />{{ file().restriction.date }} </p-tag>
+        <p-tag severity="secondary"> {{ 'Public access from' | transloco }}<br />{{ file().restriction.date }} </p-tag>
       </div>
     }
     <div class="ui:flex ui:gap-1 ui:justify-center">
@@ -58,7 +58,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       }
     </div>
   } @else {
-    <img src="/static/images/no-image.png" [alt]="'No image' | translate" class="ui:max-w-full ui:h-auto ui:inline" />
+    <img src="/static/images/no-image.png" [alt]="'No image' | transloco" class="ui:max-w-full ui:h-auto ui:inline" />
   }
 </div>
 <ng-template #thumbnail>

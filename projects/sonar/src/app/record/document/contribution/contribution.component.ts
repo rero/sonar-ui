@@ -3,7 +3,7 @@
 import { NgClass } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
 
 import { JoinPipe } from '../../../core/join.pipe';
@@ -17,7 +17,7 @@ const MEETING_FIELDS: MeetingField[] = ['number', 'date', 'place'];
 @Component({
   selector: 'sonar-contribution',
   templateUrl: './contribution.component.html',
-  imports: [NgClass, RouterLink, IdentifierComponent, Tooltip, TranslatePipe, JoinPipe, FaIconClassPipe],
+  imports: [NgClass, RouterLink, IdentifierComponent, Tooltip, TranslocoPipe, JoinPipe, FaIconClassPipe],
 })
 export class ContributionComponent {
   private activatedRoute = inject(ActivatedRoute);

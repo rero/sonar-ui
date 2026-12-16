@@ -23,7 +23,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     }
     @if (record().metadata.documentType) {
       <p class="ui:my-2">
-        <small>{{ 'document_type_' + record().metadata.documentType | translate }}</small>
+        <small>{{ 'document_type_' + record().metadata.documentType | transloco }}</small>
       </p>
     }
   </div>
@@ -76,7 +76,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           }
         }
         @if (showMore() && contributors.length > contributorsLength()) {
-          <a class="ui:ml-2" href="#" (click)="showMoreContributors($event)"> {{ 'Show more' | translate }}&hellip; </a>
+          <a class="ui:ml-2" href="#" (click)="showMoreContributors($event)"> {{ 'Show more' | transloco }}&hellip; </a>
         }
       </div>
     }

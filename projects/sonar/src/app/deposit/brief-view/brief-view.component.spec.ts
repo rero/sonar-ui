@@ -4,8 +4,7 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
-import { TranslateLoader as BaseTranslateLoader, provideTranslateService } from '@ngx-translate/core';
-import { CoreTranslateLoader } from '@rero/ng-core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { depositTestingService } from 'projects/sonar/tests/utils';
 
 import { DepositService } from '../deposit.service';
@@ -19,12 +18,7 @@ describe('BriefViewComponent', () => {
     await TestBed.configureTestingModule({
       imports: [RouterModule.forRoot([]), BriefViewComponent],
       providers: [
-        provideTranslateService({
-          loader: {
-            provide: BaseTranslateLoader,
-            useClass: CoreTranslateLoader,
-          },
-        }),
+        provideCoreTranslateTesting(),
         { provide: DepositService, useValue: depositTestingService },
         provideHttpClientTesting(),
         provideHttpClient(withInterceptorsFromDi()),

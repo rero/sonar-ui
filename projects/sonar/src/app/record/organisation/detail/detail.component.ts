@@ -3,7 +3,7 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { PrimeTemplate } from '@openng/optimus-ui/api';
 import { MarkdownPipe, Nl2brPipe, RecordData, RecordService, UpperCaseFirstPipe } from '@rero/ng-core';
 import { combineLatest } from 'rxjs';
@@ -20,7 +20,7 @@ import { UploadFilesComponent } from '../../files/upload-files/upload-files.comp
     RouterLink,
     UploadFilesComponent,
     AsyncPipe,
-    TranslatePipe,
+    TranslocoPipe,
     MarkdownPipe,
     Nl2brPipe,
     UpperCaseFirstPipe,

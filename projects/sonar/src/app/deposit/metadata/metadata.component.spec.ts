@@ -7,9 +7,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { FormlyModule } from '@ngx-formly/core';
-import { provideTranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
-import { CoreConfigService } from '@rero/ng-core';
+import { CoreConfigService, provideCoreTranslateTesting } from '@rero/ng-core';
 import { EMPTY, of } from 'rxjs';
 
 import { AppConfigService } from '../../app-config.service';
@@ -68,7 +67,7 @@ describe('MetadataComponent', () => {
         HighlightJsonPipe,
       ],
       providers: [
-        provideTranslateService({}),
+        provideCoreTranslateTesting(),
         { provide: CoreConfigService, useClass: AppConfigService },
         MessageService,
         ConfirmationService,

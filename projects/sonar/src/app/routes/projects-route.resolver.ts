@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject } from '@angular/core';
 import { ResolveFn } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { ApiService, JsonObject, RecordData, RecordType } from '@rero/ng-core';
+import { _, ApiService, JsonObject, RecordData, RecordType } from '@rero/ng-core';
 
 import { DetailComponent as HepvsProjectDetailComponent } from '../record/hepvs/project/detail/detail.component';
 import { BriefViewComponent as ProjectBriefViewComponent } from '../record/project/brief-view/brief-view.component';
