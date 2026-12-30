@@ -9,8 +9,8 @@ pnpm install
 
 ## Development server
 
-Start the development server, with the API proxied to the SONAR backend on
-`https://localhost:5000` (`proxy.conf.json`):
+Start the development server on `https://localhost:4260`, with the API proxied
+to the SONAR backend on `https://localhost:5080` (`proxy.conf.json`):
 
 pnpm run serve
 

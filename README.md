@@ -21,13 +21,13 @@ the Swiss Open Access Repository. It is made with [Angular](https://angular.dev)
 - [pnpm 12](https://pnpm.io/) (the exact version is set in the `packageManager`
   field of `package.json`)
 - [sonar](https://github.com/rero/sonar) installed and running on
-  `https://localhost:5000`
+  `https://localhost:5080`
 
 ## Quick start
 
 ```bash
 pnpm install
-pnpm run serve   # dev server, with the API proxied to https://localhost:5000
+pnpm run serve   # dev server, with the API proxied to https://localhost:5080
 ```
 
 ## Commands
