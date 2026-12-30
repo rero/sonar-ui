@@ -1,83 +1,83 @@
 {
   "/api/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5080",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/api": "https://localhost:5000/api"
+      "^/api": "https://localhost:5080/api"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/schemas/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5080",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/schemas": "https://localhost:5000/schemas"
+      "^/schemas": "https://localhost:5080/schemas"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/logged-user/": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5080",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/api": "https://localhost:5000/logged-user/"
+      "^/api": "https://localhost:5080/logged-user/"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/deposits/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5080",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/deposits/": "https://localhost:5000/deposits/"
+      "^/deposits/": "https://localhost:5080/deposits/"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/documents/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5080",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/documents/": "https://localhost:5000/documents/"
+      "^/documents/": "https://localhost:5080/documents/"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/static/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5080",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/static/": "https://localhost:5000/static/"
+      "^/static/": "https://localhost:5080/static/"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/lang/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5080",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/lang": "https://localhost:5000/lang"
+      "^/lang": "https://localhost:5080/lang"
     },
     "headers": {
       "Connection": "keep-alive"
